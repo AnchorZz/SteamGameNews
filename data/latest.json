@@ -434,7 +434,7 @@
           "price_initial_formatted": "",
           "price_final_formatted": "",
           "price_is_free": false,
-          "price_updated_at": "2026-11-29 12:22 CST",
+          "price_updated_at": "2026-11-29 12:40 CST",
           "cover_local_path": "/assets/covers/2026-11-29/5189950.jpg",
           "potential_score": 56,
           "watch_level": "Medium",
@@ -481,7 +481,7 @@
           "price_initial_formatted": "",
           "price_final_formatted": "",
           "price_is_free": false,
-          "price_updated_at": "2026-11-29 12:22 CST",
+          "price_updated_at": "2026-11-29 12:40 CST",
           "cover_local_path": "/assets/covers/2026-11-29/4264000.jpg",
           "potential_score": 55,
           "watch_level": "Medium",
@@ -527,7 +527,7 @@
           "price_initial_formatted": "",
           "price_final_formatted": "",
           "price_is_free": false,
-          "price_updated_at": "2026-11-29 12:22 CST",
+          "price_updated_at": "2026-11-29 12:40 CST",
           "cover_local_path": "/assets/covers/2026-11-29/3446770.jpg",
           "potential_score": 49,
           "watch_level": "Medium",
@@ -572,7 +572,7 @@
           "price_initial_formatted": "",
           "price_final_formatted": "",
           "price_is_free": false,
-          "price_updated_at": "2026-11-29 12:22 CST",
+          "price_updated_at": "2026-11-29 12:40 CST",
           "cover_local_path": "/assets/covers/2026-11-29/4136150.jpg",
           "potential_score": 20,
           "watch_level": "Low",
@@ -619,7 +619,7 @@
           "price_initial_formatted": "",
           "price_final_formatted": "",
           "price_is_free": false,
-          "price_updated_at": "2026-11-29 12:38 CST",
+          "price_updated_at": "2026-11-29 12:40 CST",
           "cover_local_path": "/assets/covers/2026-11-29/5539420.jpg",
           "potential_score": 20,
           "watch_level": "Low",
@@ -994,5 +994,5 @@
       ]
     }
   ],
-  "generated_at": "2026-11-29 12:39 CST"
+  "generated_at": "2026-11-29 12:41 CST"
 }
