@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Steam 热门游戏日报｜2026-12-11 · 2026年12月11日星期五</title>
+  <title>Steam 热门游戏日报｜2026-12-12 · 2026年12月12日星期六</title>
   <style>
     :root {
       --bg: #f5f8fb;
@@ -300,65 +300,87 @@
     }
     .cover-copy {
       position: absolute;
-      inset: 16px;
+      inset: clamp(11px, 1.1vw, 16px);
       z-index: 4;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: 8px;
+      gap: clamp(5px, 0.58vw, 8px);
       color: #fff;
     }
     .cover-copy b {
       align-self: flex-start;
-      padding: 6px 9px;
+      padding: clamp(4px, 0.46vw, 6px) clamp(7px, 0.66vw, 9px);
       border: 1px solid rgba(255,255,255,0.24);
       border-radius: var(--radius);
       background: rgba(8,13,23,0.34);
       backdrop-filter: blur(8px);
-      font-size: 11px;
+      font-size: clamp(9px, 0.7vw, 11px);
       letter-spacing: 0;
     }
     .cover-copy strong {
-      max-width: 88%;
-      font-size: 28px;
-      line-height: 1.16;
+      display: -webkit-box;
+      max-width: 94%;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
+      font-size: clamp(21px, 1.62vw, 28px);
+      line-height: 1.14;
       letter-spacing: 0;
     }
     .cover-copy small {
-      max-width: 88%;
+      display: -webkit-box;
+      max-width: 94%;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
       color: rgba(255,255,255,0.82);
-      font-size: 14px;
+      font-size: clamp(11px, 0.94vw, 14px);
       line-height: 1.35;
     }
-    .card-body { padding: 17px; }
+    .card-body { padding: clamp(12px, 1.15vw, 17px); }
     .title-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px;
+      gap: clamp(8px, 0.8vw, 12px);
       align-items: start;
     }
-    h3 { margin: 0; font-size: 23px; line-height: 1.22; letter-spacing: 0; }
+    h3 {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: clamp(18px, 1.34vw, 23px);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
     .rank {
       display: inline-flex;
-      margin-right: 8px;
+      margin-right: clamp(5px, 0.5vw, 8px);
       color: var(--accent);
-      font-size: 18px;
+      font-size: clamp(15px, 1.05vw, 18px);
     }
-    .title-row p { margin: 6px 0 0; color: var(--muted); line-height: 1.45; }
+    .title-row p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      font-size: clamp(13px, 1vw, 16px);
+      line-height: 1.42;
+    }
     .title-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: clamp(6px, 0.55vw, 8px);
+      margin-top: clamp(8px, 0.75vw, 10px);
       color: #52606f;
-      font-size: 12px;
+      font-size: clamp(11px, 0.8vw, 12px);
       line-height: 1.4;
     }
     .title-meta span {
       display: inline-flex;
       align-items: center;
-      min-height: 24px;
-      padding: 4px 8px;
+      min-height: clamp(21px, 1.55vw, 24px);
+      padding: clamp(3px, 0.38vw, 4px) clamp(6px, 0.58vw, 8px);
       border: 1px solid #e0e5eb;
       border-radius: var(--radius);
       background: var(--soft);
@@ -366,21 +388,21 @@
     .score {
       display: grid;
       place-items: center;
-      min-width: 58px;
-      padding: 8px;
+      min-width: clamp(48px, 3.6vw, 58px);
+      padding: clamp(6px, 0.62vw, 8px);
       border-radius: var(--radius);
       color: #fff;
       background: #6c7685;
       box-shadow: 0 10px 18px rgba(17, 24, 39, 0.12);
     }
-    .score b { font-size: 24px; line-height: 1; }
-    .score span { margin-top: 3px; font-size: 11px; font-weight: 800; }
+    .score b { font-size: clamp(20px, 1.42vw, 24px); line-height: 1; }
+    .score span { margin-top: 3px; font-size: clamp(9px, 0.72vw, 11px); font-weight: 800; }
     .level-high { background: linear-gradient(180deg, #d45537, #a93425); }
     .level-medium { background: linear-gradient(180deg, #16867d, #115e59); }
     .level-low { background: #6c7685; }
     .chip-block {
-      margin-top: 14px;
-      padding: 11px;
+      margin-top: clamp(10px, 0.92vw, 14px);
+      padding: clamp(8px, 0.78vw, 11px);
       border: 1px solid var(--line);
       border-radius: var(--radius);
     }
@@ -399,17 +421,18 @@
     .tags, .metrics, .reasons {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: clamp(6px, 0.58vw, 8px);
     }
     .tags span, .metrics span, .reasons span {
       display: inline-flex;
       align-items: center;
-      min-height: 32px;
-      padding: 7px 10px;
+      min-height: clamp(27px, 2vw, 32px);
+      padding: clamp(5px, 0.55vw, 7px) clamp(8px, 0.72vw, 10px);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: #fbfcfd;
-      font-size: 13px;
+      overflow-wrap: anywhere;
+      font-size: clamp(11px, 0.88vw, 13px);
     }
     .tags span {
       border-color: #cfd8e6;
@@ -420,14 +443,14 @@
     .metrics span {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
-      gap: 6px;
+      gap: clamp(4px, 0.46vw, 6px);
       border-color: #bfdcda;
       color: #174845;
       background: #ffffff;
     }
     .metrics b {
       color: var(--brand-strong);
-      font-size: 12px;
+      font-size: clamp(10px, 0.78vw, 12px);
     }
     .metrics em {
       min-width: 0;
@@ -445,44 +468,77 @@
     .metrics .metric-rank b {
       color: #a45215;
     }
+    .price-overview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(6px, 0.58vw, 8px);
+      margin-top: clamp(10px, 0.92vw, 14px);
+      padding: clamp(9px, 0.82vw, 12px);
+      border: 1px solid #e6d0b8;
+      border-radius: var(--radius);
+      color: #3e2b15;
+      background: linear-gradient(180deg, #fffaf2, #fff3df);
+    }
+    .price-label {
+      color: #7a5122;
+      font-size: clamp(11px, 0.8vw, 12px);
+      font-weight: 800;
+    }
+    .price-overview strong {
+      color: #171f2b;
+      font-size: clamp(17px, 1.25vw, 21px);
+      line-height: 1;
+    }
+    .price-overview del {
+      color: #7b8794;
+      font-size: clamp(11px, 0.84vw, 13px);
+      text-decoration-thickness: 1px;
+    }
+    .price-discount {
+      padding: 4px 7px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: #b64b22;
+      font-size: clamp(11px, 0.82vw, 13px);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .price-free {
+      border-color: #b9d8d5;
+      color: #124844;
+      background: linear-gradient(180deg, #f4fbfa, #e6f4f2);
+    }
+    .price-unavailable {
+      border-color: #d8dee8;
+      color: #52606f;
+      background: #f8fafc;
+    }
+    .price-unavailable strong {
+      color: #52606f;
+      font-size: clamp(14px, 1vw, 16px);
+    }
     .reasons span {
       border-color: #d4c9e4;
       color: #3c2f5c;
       background: #ffffff;
       box-shadow: inset 3px 0 0 #8b6bb8;
     }
-    .analysis-block {
-      margin: 14px 0 0;
-      padding: 13px 14px;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
-      border: 1px solid #e2e8f0;
-      color: #27313d;
-    }
-    .analysis-block b {
-      display: block;
-      margin-bottom: 6px;
-      color: #0f766e;
-      font-size: 13px;
-      font-weight: 900;
-    }
-    .analysis-block p {
-      margin: 0;
-      line-height: 1.65;
-    }
     .summary {
-      margin: 14px 0 0;
-      padding: 12px;
+      margin: clamp(10px, 0.92vw, 14px) 0 0;
+      padding: clamp(9px, 0.86vw, 12px);
       border-radius: var(--radius);
       background: linear-gradient(180deg, #f8fafc, #f1f5f9);
       border: 1px solid #e2e8f0;
       color: #27313d;
-      line-height: 1.65;
+      overflow-wrap: anywhere;
+      font-size: clamp(13px, 0.96vw, 16px);
+      line-height: 1.58;
     }
     .actions {
       display: flex;
-      gap: 8px;
-      margin-top: 14px;
+      gap: clamp(6px, 0.58vw, 8px);
+      margin-top: clamp(10px, 0.92vw, 14px);
     }
     .actions a {
       flex: 1;
@@ -490,8 +546,9 @@
       color: #fff;
       background: var(--brand);
       text-decoration: none;
-      padding: 10px 12px;
+      padding: clamp(8px, 0.75vw, 10px) clamp(10px, 0.86vw, 12px);
       border-radius: var(--radius);
+      font-size: clamp(13px, 0.95vw, 16px);
       font-weight: 800;
       transition: transform 160ms ease, filter 160ms ease;
     }
@@ -709,6 +766,9 @@
       border-radius: var(--radius);
       background: linear-gradient(180deg, #f7fbfb, #eef7f6);
     }
+    .rank-preview-price {
+      margin-top: 0;
+    }
     .rank-preview-summary {
       margin: 0;
       padding: 11px;
@@ -799,15 +859,15 @@
       <div class="brand">SteamGameNews</div>
       <nav><a class="active" href="index.html">首页</a><a class="" href="week/index.html">本周</a><a class="" href="month/index.html">本月</a></nav>
     </div>
-    <header class="hero" style="--hero-image:url('assets/covers/2026-12-11/4200960.jpg')">
+    <header class="hero" style="--hero-image:url('https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg')">
       <div>
         <p class="hero-kicker">Steam 游戏趋势监测</p>
-        <h1>Steam 热门游戏日报｜2026-12-11<span class="hero-date">2026年12月11日星期五</span></h1>
+        <h1>Steam 热门游戏日报｜2026-12-12<span class="hero-date">2026年12月12日星期六</span></h1>
         <p class="subtitle">每日抓取 Steam 新商店页、新 Demo 和新发布游戏，并用爆款潜力分、在线人数和趋势信号排出优先关注对象。</p>
         <a class="hero-action" href="week/index.html">查看本周趋势 →</a>
       </div>
       <div class="quick-stats">
-        <span>今日重点 5 款</span><span>独立推荐 5 款</span><span>数据更新 2026-12-11 18:09 CST</span>
+        <span>今日重点 5 款</span><span>独立推荐 5 款</span><span>数据更新 2026-12-12 18:07 CST</span>
       </div>
     </header>
     
@@ -818,104 +878,78 @@
       </div>
       <div class="grid highlight-grid">
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/4200960/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Drunken%20Goddess%20Reflux" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>神偷：黑暗计划 重制版</strong>
-          <small>Thief: The Dark Project Remastered</small>
+          <strong>醉女神回流</strong>
+          <small>Drunken Goddess Reflux</small>
         </span>
-        <img src="assets/covers/2026-12-11/4200960.jpg" alt="Thief: The Dark Project Remastered cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Drunken Goddess Reflux cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#1</span>神偷：黑暗计划 重制版</h3>
-            <p>Thief: The Dark Project Remastered</p>
-            <div class="title-meta"><span>上线 2026-12-03</span><span>Nightdive Studios, Looking Glass Studios</span><span>Atari, Eidos Interactive</span></div>
+            <h3><span class="rank">#1</span>醉女神回流</h3>
+            <p>Drunken Goddess Reflux</p>
+            <div class="title-meta"><span>上线 2026-12-10</span></div>
           </div>
           <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>12/03 发售后公开关注仍增加 2,425 / 7 日；连续热度跟踪，不伪装为今日新项目。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>潜行</span><span>沉浸式模拟</span><span>重制</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4200960"><b>在线</b><em>218</em></span><span class="" data-review-count data-appid="4200960"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>11,321</em></span><span class=""><b>热度</b><em>SteamDB 关注 +2,425 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>Roguelike</span><span>动作</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>128,399（12/10 报道峰值）</em></span><span class=""><b>关注</b><em>61,147</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #1</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +22,342 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已发布，可观察真实在线</span><span>曾位于分类头部</span></div>
+      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/4200960/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4200960" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Drunken%20Goddess%20Reflux" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Drunken%20Goddess%20Reflux" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Warhammer%2040%2C000%3A%20Dawn%20of%20War%20IV" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>WORLD EATER</strong>
-          <small>WORLD EATER</small>
+          <strong>战锤 40,000：战争黎明 IV</strong>
+          <small>Warhammer 40,000: Dawn of War IV</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Warhammer 40,000: Dawn of War IV cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#2</span>WORLD EATER</h3>
-            <p>WORLD EATER</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3><span class="rank">#2</span>战锤 40,000：战争黎明 IV</h3>
+            <p>Warhammer 40,000: Dawn of War IV</p>
+            <div class="title-meta"><span>上线 2026-12</span></div>
           </div>
-          <div class="score level-medium"><b>56</b><span>Medium</span></div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 当日发售列表中的合作自动化项目；缺少可可靠归属的公开关注与在线指标，保留未公开。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>合作</span><span>自动化</span><span>采矿</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>RTS</span><span>策略</span><span>战锤</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>132,396</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #2</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +17,211 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>多人/合作传播性好</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/3384600/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>雷顿教授与蒸汽新世界</strong>
-          <small>Professor Layton and the New World of Steam</small>
-        </span>
-        <img src="assets/covers/2026-12-11/3384600.jpg" alt="Professor Layton and the New World of Steam cover" loading="lazy" onerror="this.remove()">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3><span class="rank">#3</span>雷顿教授与蒸汽新世界</h3>
-            <p>Professor Layton and the New World of Steam</p>
-            <div class="title-meta"><span>上线 2026-12-09</span><span>LEVEL5 Inc.</span></div>
-          </div>
-          <div class="score level-medium"><b>56</b><span>Medium</span></div>
-        </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>12/09 发售后仍处 SteamDB 关注增长前列；连续跟踪项，不作为今日新发售。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>冒险</span><span>剧情</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="3384600"><b>在线</b><em>1,498</em></span><span class="" data-review-count data-appid="3384600"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>4,611</em></span><span class=""><b>热度</b><em>SteamDB 关注 +2,118 / 7 日；连续跟踪项</em></span></div></div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已有稳定在线</span><span>已发布，可观察真实在线</span></div>
-    </div>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3384600/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3384600" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Warhammer%2040%2C000%3A%20Dawn%20of%20War%20IV" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Warhammer%2040%2C000%3A%20Dawn%20of%20War%20IV" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
@@ -926,241 +960,271 @@
           <strong>Defilade</strong>
           <small>Defilade</small>
         </span>
-        <img src="assets/covers/2026-12-11/5246700.jpg" alt="Defilade cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/5246700.jpg" data-fallback="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/318c61bb0156ded3e25429d95f92d09a50b56f8c/header.jpg?t=1795706388" alt="Defilade cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#4</span>Defilade</h3>
+            <h3><span class="rank">#3</span>Defilade</h3>
             <p>Defilade</p>
             <div class="title-meta"><span>上线 2026-12-15</span><span>RBGames</span></div>
           </div>
-          <div class="score level-medium"><b>54</b><span>Medium</span></div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>SteamDB 今日关注增长榜持续居前，12/15 早期体验发售在即；这是连续热度跟踪，不是今日首次建页。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>RTS</span><span>战术</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5246700"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5246700"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>44,637</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #1</em></span><span class=""><b>热度</b><em>SteamDB 关注增长 +11,606 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>RTS</span><span>策略</span><span>战术</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>44,637</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #3</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +11,606 / 7 日；连续跟踪项</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
       <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；新商店页处于愿望单积累期；多日连续进入监测池；曾位于分类头部。</p>
         <div class="actions">
           <a href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">Steam</a>
           <a href="https://steamcommunity.com/app/5246700" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
-    <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/search/?term=Dash%20and%20Smash%20Demo" target="_blank" rel="noreferrer">
+    <article class="game-card" style="--accent:#6b7c2f">
+      <a class="cover" href="https://store.steampowered.com/search/?term=HUNGER" target="_blank" rel="noreferrer">
         <span class="cover-copy">
-          <b>Demo</b>
-          <strong>WORLD EATER</strong>
-          <small>Dash and Smash Demo</small>
+          <b>Released</b>
+          <strong>HUNGER</strong>
+          <small>HUNGER</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="HUNGER cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#5</span>WORLD EATER</h3>
-            <p>Dash and Smash Demo</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3><span class="rank">#4</span>HUNGER</h3>
+            <p>HUNGER</p>
+            <div class="title-meta"><span>上线 2026-12</span></div>
           </div>
-          <div class="score level-medium"><b>54</b><span>Medium</span></div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 商店 Demo 列表显示于 2026-12-11 新上线；已检索 SteamDB 应用/趋势和愿望单公开榜，未发现可可靠归属的 followers 或愿望单排名。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>动作</span><span>街机</span><span>合作</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>PvPvE</span><span>生存</span><span>动作</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>78,295</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #4</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +9,032 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>多人/合作传播性好</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span></div>
+      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=Dash%20and%20Smash%20Demo" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=Dash%20and%20Smash%20Demo" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=HUNGER" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=HUNGER" target="_blank" rel="noreferrer">联系</a>
+        </div>
+      </div>
+    </article>
+    <article class="game-card" style="--accent:#6b7c2f">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Dirt%20Town" target="_blank" rel="noreferrer">
+        <span class="cover-copy">
+          <b>Released</b>
+          <strong>Dirt Town</strong>
+          <small>Dirt Town</small>
+        </span>
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Dirt Town cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
+      </a>
+      <div class="card-body">
+        <div class="title-row">
+          <div>
+            <h3><span class="rank">#5</span>Dirt Town</h3>
+            <p>Dirt Town</p>
+            <div class="title-meta"><span>上线 2026-12</span></div>
+          </div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
+        </div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>犯罪</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>17,647</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #6</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +7,236 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
+        
+    <div class="chip-block chip-block-reasons">
+      <div class="reasons"><span>7日关注增长强</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
+    </div>
+        <p class="summary">推荐理由：7日关注增长强；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
+        <div class="actions">
+          <a href="https://store.steampowered.com/search/?term=Dirt%20Town" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Dirt%20Town" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article></div>
     </section>
     <section class="section-band highlights">
       <div class="section-head">
-        <h2>今日独立游戏 Top 5</h2>
-        <p>从今日独立候选池筛出非 3A、小团队、创意机制和数据支撑更突出的项目。</p>
+        <h2>今日独立游戏推荐</h2>
+        <p>从今日候选里筛出非 3A、小团队、创意机制和数据支撑更突出的项目。</p>
       </div>
       <div class="grid highlight-grid">
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/4200960/" target="_blank" rel="noreferrer">
+    <article class="game-card" style="--accent:#d75b39">
+      <a class="cover" href="https://store.steampowered.com/app/1426870/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
-          <b>Released</b>
-          <strong>神偷：黑暗计划 重制版</strong>
-          <small>Thief: The Dark Project Remastered</small>
+          <b>Indie Highlight</b>
+          <strong>沙丘机械师：蒸汽朋克时代生存</strong>
+          <small>Dune Mechanic : Survive The Steampunk Era</small>
         </span>
-        <img src="assets/covers/2026-12-11/4200960.jpg" alt="Thief: The Dark Project Remastered cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/1426870.jpg" data-fallback="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426870/header.jpg" alt="Dune Mechanic : Survive The Steampunk Era cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#1</span>神偷：黑暗计划 重制版</h3>
-            <p>Thief: The Dark Project Remastered</p>
-            <div class="title-meta"><span>上线 2026-12-03</span><span>Nightdive Studios, Looking Glass Studios</span><span>Atari, Eidos Interactive</span></div>
+            <h3><span class="rank">#1</span>沙丘机械师：蒸汽朋克时代生存</h3>
+            <p>Dune Mechanic : Survive The Steampunk Era</p>
+            <div class="title-meta"><span>上线 2026-12-12</span><span>Heaven Brotherhood</span><span>Heaven Brotherhood, TheGamesFortress</span></div>
           </div>
-          <div class="score level-high"><b>66</b><span>High</span></div>
+          <div class="score level-low"><b>44</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>12/03 发售后公开关注仍增加 2,425 / 7 日；连续热度跟踪，不伪装为今日新项目。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>潜行</span><span>沉浸式模拟</span><span>重制</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4200960"><b>在线</b><em>218</em></span><span class="" data-review-count data-appid="4200960"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>11,321</em></span><span class=""><b>热度</b><em>SteamDB 关注 +2,425 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>生存</span><span>基地建设</span><span>自动化</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 热门即将推出榜；12/12 早期体验</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>非 3A / 小团队候选</span><span>题材或机制有辨识度</span><span>已有公开数据支撑</span><span>有发行支持</span><span>已发布，可观察真实表现</span></div>
+      <div class="reasons"><span>非 3A / 小团队候选</span><span>题材或机制有辨识度</span><span>开发/发行团队更轻量</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span></div>
     </div>
+        <p class="summary">推荐理由：非 3A / 小团队候选；题材或机制有辨识度；开发/发行团队更轻量；已发布，可观察真实在线；多日连续进入监测池。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/4200960/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4200960" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>WORLD EATER</strong>
-          <small>WORLD EATER</small>
-        </span>
-        
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3><span class="rank">#2</span>WORLD EATER</h3>
-            <p>WORLD EATER</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
-          </div>
-          <div class="score level-high"><b>65</b><span>High</span></div>
-        </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 当日发售列表中的合作自动化项目；缺少可可靠归属的公开关注与在线指标，保留未公开。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>合作</span><span>自动化</span><span>采矿</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>非 3A / 小团队候选</span><span>题材或机制有辨识度</span><span>已有公开数据支撑</span><span>已发布，可观察真实表现</span><span>当前在线人数高</span></div>
-    </div>
-        <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/3384600/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>雷顿教授与蒸汽新世界</strong>
-          <small>Professor Layton and the New World of Steam</small>
-        </span>
-        <img src="assets/covers/2026-12-11/3384600.jpg" alt="Professor Layton and the New World of Steam cover" loading="lazy" onerror="this.remove()">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3><span class="rank">#3</span>雷顿教授与蒸汽新世界</h3>
-            <p>Professor Layton and the New World of Steam</p>
-            <div class="title-meta"><span>上线 2026-12-09</span><span>LEVEL5 Inc.</span></div>
-          </div>
-          <div class="score level-medium"><b>61</b><span>Medium</span></div>
-        </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>12/09 发售后仍处 SteamDB 关注增长前列；连续跟踪项，不作为今日新发售。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>冒险</span><span>剧情</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="3384600"><b>在线</b><em>1,498</em></span><span class="" data-review-count data-appid="3384600"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>4,611</em></span><span class=""><b>热度</b><em>SteamDB 关注 +2,118 / 7 日；连续跟踪项</em></span></div></div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>非 3A / 小团队候选</span><span>开发/发行团队更轻量</span><span>已有公开数据支撑</span><span>已发布，可观察真实表现</span><span>已有稳定在线</span></div>
-    </div>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3384600/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3384600" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/app/1426870/" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://steamcommunity.com/app/1426870" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/app/4898730/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Indie Highlight</b>
-          <strong>Defilade</strong>
-          <small>Defilade</small>
+          <strong>全小将</strong>
+          <small>General Jeon</small>
         </span>
-        <img src="assets/covers/2026-12-11/5246700.jpg" alt="Defilade cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/4898730.jpg" data-fallback="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4898730/header.jpg" alt="General Jeon cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#4</span>Defilade</h3>
-            <p>Defilade</p>
-            <div class="title-meta"><span>上线 2026-12-15</span><span>RBGames</span></div>
+            <h3><span class="rank">#2</span>全小将</h3>
+            <p>General Jeon</p>
+            <div class="title-meta"><span>上线 2026-12-12</span><span>崩溃猛犸</span></div>
           </div>
-          <div class="score level-high"><b>96</b><span>High</span></div>
+          <div class="score level-low"><b>36</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>SteamDB 今日关注增长榜持续居前，12/15 早期体验发售在即；这是连续热度跟踪，不是今日首次建页。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>RTS</span><span>战术</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5246700"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5246700"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>44,637</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #1</em></span><span class=""><b>热度</b><em>SteamDB 关注增长 +11,606 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>策略 RPG</span><span>视觉小说</span><span>历史</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 热门即将推出榜；12/12 发售</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>独立团队自发行</span><span>SteamDB 公开关注 44,637、7 日 +11,606</span><span>临近发售</span></div>
+      <div class="reasons"><span>非 3A / 小团队候选</span><span>题材或机制有辨识度</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
     </div>
+        <p class="summary">推荐理由：非 3A / 小团队候选；题材或机制有辨识度；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/5246700" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/app/4898730/" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://steamcommunity.com/app/4898730" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Anomaly%20Planet" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Indie Highlight</b>
-          <strong>Flightline：航空公司模拟</strong>
-          <small>Flightline: Airline Sim</small>
+          <strong>异常星球</strong>
+          <small>Anomaly Planet</small>
         </span>
-        <img src="assets/covers/2026-12-11/4745300.jpg" alt="Flightline: Airline Sim cover" loading="lazy" onerror="this.remove()">
+        <img src="未公开" alt="Anomaly Planet cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3><span class="rank">#5</span>Flightline：航空公司模拟</h3>
-            <p>Flightline: Airline Sim</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>The Runner Duck</span></div>
+            <h3><span class="rank">#3</span>异常星球</h3>
+            <p>Anomaly Planet</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
           </div>
-          <div class="score level-high"><b>86</b><span>High</span></div>
+          <div class="score level-low"><b>41</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日上线的航空公司经营模拟；公开关注增幅 +483 / 7 日，适合观察垂类模拟玩家的首发转化。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>管理</span><span>模拟</span><span>航空</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4745300"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="4745300"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>865</em></span><span class=""><b>热度</b><em>SteamDB 关注 +483 / 7 日；12/11 发售</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>太空</span><span>探索</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 新一批商店页/发售窗口</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>小团队航空经营模拟</span><span>今日发售</span><span>公开关注近 7 日 +483</span></div>
+      <div class="reasons"><span>非 3A / 小团队候选</span><span>7日关注增长强</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
     </div>
+        <p class="summary">推荐理由：非 3A / 小团队候选；7日关注增长强；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4745300" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Anomaly%20Planet" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Anomaly%20Planet" target="_blank" rel="noreferrer">联系</a>
+        </div>
+      </div>
+    </article>
+    <article class="game-card" style="--accent:#d75b39">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Sweetheart%2C%20We&#39;re%20Infested" target="_blank" rel="noreferrer">
+        <span class="cover-copy">
+          <b>Indie Highlight</b>
+          <strong>亲爱的，我们被感染了</strong>
+          <small>Sweetheart, We&#39;re Infested</small>
+        </span>
+        <img src="未公开" alt="Sweetheart, We&#39;re Infested cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
+      </a>
+      <div class="card-body">
+        <div class="title-row">
+          <div>
+            <h3><span class="rank">#4</span>亲爱的，我们被感染了</h3>
+            <p>Sweetheart, We&#39;re Infested</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
+          </div>
+          <div class="score level-low"><b>41</b><span>Low</span></div>
+        </div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>恐怖</span><span>独立</span><span>冒险</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 发售窗口</em></span></div></div>
+        
+        
+    <div class="chip-block chip-block-reasons">
+      <div class="reasons"><span>非 3A / 小团队候选</span><span>7日关注增长强</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+    </div>
+        <p class="summary">推荐理由：非 3A / 小团队候选；7日关注增长强；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
+        <div class="actions">
+          <a href="https://store.steampowered.com/search/?term=Sweetheart%2C%20We&#39;re%20Infested" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Sweetheart%2C%20We&#39;re%20Infested" target="_blank" rel="noreferrer">联系</a>
+        </div>
+      </div>
+    </article>
+    <article class="game-card" style="--accent:#d75b39">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Pinsolvent" target="_blank" rel="noreferrer">
+        <span class="cover-copy">
+          <b>Indie Highlight</b>
+          <strong>Pinsolvent</strong>
+          <small>Pinsolvent</small>
+        </span>
+        <img src="未公开" alt="Pinsolvent cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
+      </a>
+      <div class="card-body">
+        <div class="title-row">
+          <div>
+            <h3><span class="rank">#5</span>Pinsolvent</h3>
+            <p>Pinsolvent</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
+          </div>
+          <div class="score level-low"><b>41</b><span>Low</span></div>
+        </div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>独立</span><span>休闲</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 发售窗口</em></span></div></div>
+        
+        
+    <div class="chip-block chip-block-reasons">
+      <div class="reasons"><span>非 3A / 小团队候选</span><span>7日关注增长强</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+    </div>
+        <p class="summary">推荐理由：非 3A / 小团队候选；7日关注增长强；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
+        <div class="actions">
+          <a href="https://store.steampowered.com/search/?term=Pinsolvent" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Pinsolvent" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article></div>
@@ -1172,172 +1236,162 @@
       </div>
       <div class="grid">
     <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/app/1426870/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>New Store</b>
-          <strong>Defilade</strong>
-          <small>Defilade</small>
+          <strong>沙丘机械师：蒸汽朋克时代生存</strong>
+          <small>Dune Mechanic : Survive The Steampunk Era</small>
         </span>
-        <img src="assets/covers/2026-12-11/5246700.jpg" alt="Defilade cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/1426870.jpg" data-fallback="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426870/header.jpg?t=1797002536" alt="Dune Mechanic : Survive The Steampunk Era cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>Defilade</h3>
-            <p>Defilade</p>
-            <div class="title-meta"><span>上线 2026-12-15</span><span>RBGames</span></div>
+            <h3>沙丘机械师：蒸汽朋克时代生存</h3>
+            <p>Dune Mechanic : Survive The Steampunk Era</p>
+            <div class="title-meta"><span>上线 2026-12-12</span><span>Heaven Brotherhood</span><span>Heaven Brotherhood, TheGamesFortress</span></div>
           </div>
-          <div class="score level-medium"><b>54</b><span>Medium</span></div>
+          <div class="score level-low"><b>36</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>SteamDB 今日关注增长榜持续居前，12/15 早期体验发售在即；这是连续热度跟踪，不是今日首次建页。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>RTS</span><span>战术</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5246700"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5246700"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>44,637</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #1</em></span><span class=""><b>热度</b><em>SteamDB 关注增长 +11,606 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>生存</span><span>基地建设</span><span>自动化</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 热门即将推出榜；12/12 早期体验</em></span></div></div>
         
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>曾位于分类头部</span></div>
-    </div>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/5246700" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/2799050/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>哀潮</strong>
-          <small>Mourning Tide</small>
-        </span>
-        <img src="assets/covers/2026-12-11/2799050.jpg" alt="Mourning Tide cover" loading="lazy" onerror="this.remove()">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>哀潮</h3>
-            <p>Mourning Tide</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Liquid Squid</span><span>Black Lantern Collective</span></div>
-          </div>
-          <div class="score level-medium"><b>53</b><span>Medium</span></div>
-        </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日发售的钓鱼恐怖叙事作品；SteamDB 公开 1,568 关注、近 7 日 +359，首发口碑值得跟踪。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>钓鱼</span><span>恐怖</span><span>洛夫克拉夫特</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="2799050"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="2799050"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>1,568</em></span><span class=""><b>热度</b><em>SteamDB 关注 +359 / 7 日；12/11 发售</em></span></div></div>
         
     <div class="chip-block chip-block-reasons">
       <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：新商店页处于愿望单积累期；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/2799050/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/2799050" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/app/1426870/" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://steamcommunity.com/app/1426870" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/app/4898730/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>New Store</b>
-          <strong>Flightline：航空公司模拟</strong>
-          <small>Flightline: Airline Sim</small>
+          <strong>全小将</strong>
+          <small>General Jeon</small>
         </span>
-        <img src="assets/covers/2026-12-11/4745300.jpg" alt="Flightline: Airline Sim cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/4898730.jpg" data-fallback="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4898730/8442d801aa9d94de164e425d40275978a3927fc7/header_schinese.jpg?t=1797051807" alt="General Jeon cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>Flightline：航空公司模拟</h3>
-            <p>Flightline: Airline Sim</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>The Runner Duck</span></div>
+            <h3>全小将</h3>
+            <p>General Jeon</p>
+            <div class="title-meta"><span>上线 2026-12-12</span><span>崩溃猛犸</span></div>
           </div>
-          <div class="score level-medium"><b>53</b><span>Medium</span></div>
+          <div class="score level-low"><b>36</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日上线的航空公司经营模拟；公开关注增幅 +483 / 7 日，适合观察垂类模拟玩家的首发转化。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>管理</span><span>模拟</span><span>航空</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4745300"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="4745300"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>865</em></span><span class=""><b>热度</b><em>SteamDB 关注 +483 / 7 日；12/11 发售</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>策略 RPG</span><span>视觉小说</span><span>历史</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 热门即将推出榜；12/12 发售</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
       <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：新商店页处于愿望单积累期；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4745300" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/app/4898730/" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://steamcommunity.com/app/4898730" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/5603340/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=%E5%A4%A9%E5%B9%B3%E6%B8%B8%E6%88%8F2%20Inner%20Scales%202" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>New Store</b>
-          <strong>典当行大亨</strong>
-          <small>Pawn Shop Tycoon</small>
+          <strong>天平游戏2</strong>
+          <small>天平游戏2 Inner Scales 2</small>
         </span>
-        <img src="assets/covers/2026-12-11/5603340.jpg" alt="Pawn Shop Tycoon cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="天平游戏2 Inner Scales 2 cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>典当行大亨</h3>
-            <p>Pawn Shop Tycoon</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Econommaniac</span><span>Tycoon Managers</span></div>
+            <h3>天平游戏2</h3>
+            <p>天平游戏2 Inner Scales 2</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
           </div>
-          <div class="score level-medium"><b>48</b><span>Medium</span></div>
+          <div class="score level-low"><b>37</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日进入早期体验的像素经营游戏；SteamDB 公开关注 546、近 7 日 +543，预热期增长显著。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>经营</span><span>像素</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5603340"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5603340"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>546</em></span><span class=""><b>热度</b><em>SteamDB 关注 +543 / 7 日；12/11 早期体验</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>独立</span><span>叙事</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 新一批商店页/发售窗口</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：新商店页处于愿望单积累期；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/5603340/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/5603340" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=%E5%A4%A9%E5%B9%B3%E6%B8%B8%E6%88%8F2%20Inner%20Scales%202" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=%E5%A4%A9%E5%B9%B3%E6%B8%B8%E6%88%8F2%20Inner%20Scales%202" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/5076320/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Mad%20Scientist%20Simulator%20%E2%80%93%20Society%20of%20World%20Destruction" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>New Store</b>
-          <strong>地毯清洁模拟器</strong>
-          <small>Carpet Daddy</small>
+          <strong>疯狂科学家模拟器：世界毁灭协会</strong>
+          <small>Mad Scientist Simulator – Society of World Destruction</small>
         </span>
-        <img src="assets/covers/2026-12-11/5076320.jpg" alt="Carpet Daddy cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Mad Scientist Simulator – Society of World Destruction cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>地毯清洁模拟器</h3>
-            <p>Carpet Daddy</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Cheltenham Interactive LTD</span></div>
+            <h3>疯狂科学家模拟器：世界毁灭协会</h3>
+            <p>Mad Scientist Simulator – Society of World Destruction</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
           </div>
-          <div class="score level-medium"><b>47</b><span>Medium</span></div>
+          <div class="score level-low"><b>37</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日发售的第一人称清洁模拟；官方商店页与 SteamDB 均显示 12/11 档期，轻量题材有短视频传播空间。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>清洁</span><span>工作模拟</span><span>休闲</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5076320"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5076320"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>298</em></span><span class=""><b>热度</b><em>SteamDB 关注 +106 / 7 日；12/11 发售</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>策略</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 新一批商店页/发售窗口</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：新商店页处于愿望单积累期；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/5076320/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/5076320" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Mad%20Scientist%20Simulator%20%E2%80%93%20Society%20of%20World%20Destruction" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Mad%20Scientist%20Simulator%20%E2%80%93%20Society%20of%20World%20Destruction" target="_blank" rel="noreferrer">联系</a>
+        </div>
+      </div>
+    </article>
+    <article class="game-card" style="--accent:#d75b39">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Anomaly%20Planet" target="_blank" rel="noreferrer">
+        <span class="cover-copy">
+          <b>New Store</b>
+          <strong>异常星球</strong>
+          <small>Anomaly Planet</small>
+        </span>
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Anomaly Planet cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
+      </a>
+      <div class="card-body">
+        <div class="title-row">
+          <div>
+            <h3>异常星球</h3>
+            <p>Anomaly Planet</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
+          </div>
+          <div class="score level-low"><b>37</b><span>Low</span></div>
+        </div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>太空</span><span>探索</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 新一批商店页/发售窗口</em></span></div></div>
+        
+        
+    <div class="chip-block chip-block-reasons">
+      <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
+    </div>
+        <p class="summary">推荐理由：新商店页处于愿望单积累期；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
+        <div class="actions">
+          <a href="https://store.steampowered.com/search/?term=Anomaly%20Planet" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Anomaly%20Planet" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article></div>
@@ -1349,172 +1403,162 @@
       </div>
       <div class="grid">
     <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/search/?term=Tiny%20Winterville%20Demo" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Tiny%20Tank%20Battle%20Demo" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Demo</b>
-          <strong>WORLD EATER</strong>
-          <small>Tiny Winterville Demo</small>
+          <strong>小坦克大作战 Demo</strong>
+          <small>Tiny Tank Battle Demo</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Tiny Tank Battle Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>WORLD EATER</h3>
-            <p>Tiny Winterville Demo</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3>小坦克大作战 Demo</h3>
+            <p>Tiny Tank Battle Demo</p>
+            <div class="title-meta"><span>上线 2026-12-10</span></div>
           </div>
-          <div class="score level-medium"><b>51</b><span>Medium</span></div>
+          <div class="score level-low"><b>23</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 商店 Demo 列表显示于 2026-12-11 新上线；已检索 SteamDB 应用/趋势和愿望单公开榜，未发现可可靠归属的 followers 或愿望单排名。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>城市建造</span><span>温馨</span><span>模拟</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>射击</span><span>俯视角</span><span>动作</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 当日商店检索</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=Tiny%20Winterville%20Demo" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=Tiny%20Winterville%20Demo" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Tiny%20Tank%20Battle%20Demo" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Tiny%20Tank%20Battle%20Demo" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/search/?term=Dash%20and%20Smash%20Demo" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=EXODUS%20Demo" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Demo</b>
-          <strong>WORLD EATER</strong>
-          <small>Dash and Smash Demo</small>
+          <strong>EXODUS Demo</strong>
+          <small>EXODUS Demo</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="EXODUS Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>WORLD EATER</h3>
-            <p>Dash and Smash Demo</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3>EXODUS Demo</h3>
+            <p>EXODUS Demo</p>
+            <div class="title-meta"><span>上线 2026-12-10</span></div>
           </div>
-          <div class="score level-medium"><b>54</b><span>Medium</span></div>
+          <div class="score level-low"><b>23</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 商店 Demo 列表显示于 2026-12-11 新上线；已检索 SteamDB 应用/趋势和愿望单公开榜，未发现可可靠归属的 followers 或愿望单排名。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>动作</span><span>街机</span><span>合作</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>动作 RPG</span><span>剧情</span><span>单人</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 当日商店检索</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>多人/合作传播性好</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span></div>
+      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=Dash%20and%20Smash%20Demo" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=Dash%20and%20Smash%20Demo" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=EXODUS%20Demo" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=EXODUS%20Demo" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/search/?term=Wonder%20Cabinet%20Demo" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=CONTROL%20Resonant%20Demo" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Demo</b>
-          <strong>WORLD EATER</strong>
-          <small>Wonder Cabinet Demo</small>
+          <strong>CONTROL Resonant Demo</strong>
+          <small>CONTROL Resonant Demo</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="CONTROL Resonant Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>WORLD EATER</h3>
-            <p>Wonder Cabinet Demo</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3>CONTROL Resonant Demo</h3>
+            <p>CONTROL Resonant Demo</p>
+            <div class="title-meta"><span>上线 2026-12-10</span></div>
           </div>
-          <div class="score level-medium"><b>51</b><span>Medium</span></div>
+          <div class="score level-low"><b>23</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 商店 Demo 列表显示于 2026-12-11 新上线；已检索 SteamDB 应用/趋势和愿望单公开榜，未发现可可靠归属的 followers 或愿望单排名。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>冒险</span><span>独立</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>动作 RPG</span><span>超自然</span><span>剧情</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 当日商店检索</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=Wonder%20Cabinet%20Demo" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=Wonder%20Cabinet%20Demo" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=CONTROL%20Resonant%20Demo" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=CONTROL%20Resonant%20Demo" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/search/?term=Unstapled%20Demo" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Resilient%20Demo" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Demo</b>
-          <strong>WORLD EATER</strong>
-          <small>Unstapled Demo</small>
+          <strong>Resilient Demo</strong>
+          <small>Resilient Demo</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Resilient Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>WORLD EATER</h3>
-            <p>Unstapled Demo</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3>Resilient Demo</h3>
+            <p>Resilient Demo</p>
+            <div class="title-meta"><span>上线 2026-12-09</span></div>
           </div>
-          <div class="score level-medium"><b>51</b><span>Medium</span></div>
+          <div class="score level-low"><b>23</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 商店 Demo 列表显示于 2026-12-11 新上线；已检索 SteamDB 应用/趋势和愿望单公开榜，未发现可可靠归属的 followers 或愿望单排名。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>VR</span><span>解谜</span><span>独立</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>殖民模拟</span><span>城市建造</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 当日商店检索</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=Unstapled%20Demo" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=Unstapled%20Demo" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Resilient%20Demo" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Resilient%20Demo" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/search/?term=Seize%20Siege%20Demo" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=One%20Last%20Grain%20Demo" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Demo</b>
-          <strong>WORLD EATER</strong>
-          <small>Seize Siege Demo</small>
+          <strong>One Last Grain Demo</strong>
+          <small>One Last Grain Demo</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="One Last Grain Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>WORLD EATER</h3>
-            <p>Seize Siege Demo</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3>One Last Grain Demo</h3>
+            <p>One Last Grain Demo</p>
+            <div class="title-meta"><span>上线 2026-12-10</span></div>
           </div>
-          <div class="score level-medium"><b>51</b><span>Medium</span></div>
+          <div class="score level-low"><b>23</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 商店 Demo 列表显示于 2026-12-11 新上线；已检索 SteamDB 应用/趋势和愿望单公开榜，未发现可可靠归属的 followers 或愿望单排名。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>攻城</span><span>独立</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>自动化</span><span>增量</span><span>沙盒</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 当日商店检索</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=Seize%20Siege%20Demo" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=Seize%20Siege%20Demo" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=One%20Last%20Grain%20Demo" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=One%20Last%20Grain%20Demo" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article></div>
@@ -1526,172 +1570,192 @@
       </div>
       <div class="grid">
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/2799050/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/app/1426870/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>哀潮</strong>
-          <small>Mourning Tide</small>
+          <strong>沙丘机械师：蒸汽朋克时代生存</strong>
+          <small>Dune Mechanic : Survive The Steampunk Era</small>
         </span>
-        <img src="assets/covers/2026-12-11/2799050.jpg" alt="Mourning Tide cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/1426870.jpg" data-fallback="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426870/header.jpg" alt="Dune Mechanic : Survive The Steampunk Era cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>哀潮</h3>
-            <p>Mourning Tide</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Liquid Squid</span><span>Black Lantern Collective</span></div>
+            <h3>沙丘机械师：蒸汽朋克时代生存</h3>
+            <p>Dune Mechanic : Survive The Steampunk Era</p>
+            <div class="title-meta"><span>上线 2026-12-12</span><span>Heaven Brotherhood</span><span>Heaven Brotherhood, TheGamesFortress</span></div>
           </div>
-          <div class="score level-medium"><b>50</b><span>Medium</span></div>
+          <div class="score level-low"><b>33</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日发售的钓鱼恐怖叙事作品；SteamDB 公开 1,568 关注、近 7 日 +359，首发口碑值得跟踪。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>钓鱼</span><span>恐怖</span><span>洛夫克拉夫特</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="2799050"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="2799050"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>1,568</em></span><span class=""><b>热度</b><em>SteamDB 关注 +359 / 7 日；12/11 发售</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>生存</span><span>基地建设</span><span>自动化</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 热门即将推出榜；12/12 早期体验</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="1426870">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
       <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/2799050/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/2799050" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/app/1426870/" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://steamcommunity.com/app/1426870" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/app/4898730/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>Flightline：航空公司模拟</strong>
-          <small>Flightline: Airline Sim</small>
+          <strong>全小将</strong>
+          <small>General Jeon</small>
         </span>
-        <img src="assets/covers/2026-12-11/4745300.jpg" alt="Flightline: Airline Sim cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/4898730.jpg" data-fallback="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4898730/header.jpg" alt="General Jeon cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>Flightline：航空公司模拟</h3>
-            <p>Flightline: Airline Sim</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>The Runner Duck</span></div>
+            <h3>全小将</h3>
+            <p>General Jeon</p>
+            <div class="title-meta"><span>上线 2026-12-12</span><span>崩溃猛犸</span></div>
           </div>
-          <div class="score level-medium"><b>50</b><span>Medium</span></div>
+          <div class="score level-low"><b>33</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日上线的航空公司经营模拟；公开关注增幅 +483 / 7 日，适合观察垂类模拟玩家的首发转化。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>管理</span><span>模拟</span><span>航空</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4745300"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="4745300"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>865</em></span><span class=""><b>热度</b><em>SteamDB 关注 +483 / 7 日；12/11 发售</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>策略 RPG</span><span>视觉小说</span><span>历史</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 热门即将推出榜；12/12 发售</em></span></div></div>
+        
+    <div class="price-overview price-discounted" data-price-overview data-appid="4898730">
+      <span class="price-label">国区折扣</span>
+      <span class="price-discount">-10%</span>
+      <strong>¥ 32.40</strong>
+      <del>¥ 36.00</del>
+    </div>
         
     <div class="chip-block chip-block-reasons">
       <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4745300" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/app/4898730/" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://steamcommunity.com/app/4898730" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/5603340/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Sweetheart%2C%20We&#39;re%20Infested" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>典当行大亨</strong>
-          <small>Pawn Shop Tycoon</small>
+          <strong>亲爱的，我们被感染了</strong>
+          <small>Sweetheart, We&#39;re Infested</small>
         </span>
-        <img src="assets/covers/2026-12-11/5603340.jpg" alt="Pawn Shop Tycoon cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Sweetheart, We&#39;re Infested cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>典当行大亨</h3>
-            <p>Pawn Shop Tycoon</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Econommaniac</span><span>Tycoon Managers</span></div>
+            <h3>亲爱的，我们被感染了</h3>
+            <p>Sweetheart, We&#39;re Infested</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
           </div>
-          <div class="score level-medium"><b>45</b><span>Medium</span></div>
+          <div class="score level-low"><b>34</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日进入早期体验的像素经营游戏；SteamDB 公开关注 546、近 7 日 +543，预热期增长显著。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>经营</span><span>像素</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5603340"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5603340"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>546</em></span><span class=""><b>热度</b><em>SteamDB 关注 +543 / 7 日；12/11 早期体验</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>恐怖</span><span>独立</span><span>冒险</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 发售窗口</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/5603340/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/5603340" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Sweetheart%2C%20We&#39;re%20Infested" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Sweetheart%2C%20We&#39;re%20Infested" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/5076320/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=PewPew%20Live%202" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>地毯清洁模拟器</strong>
-          <small>Carpet Daddy</small>
+          <strong>PewPew Live 2</strong>
+          <small>PewPew Live 2</small>
         </span>
-        <img src="assets/covers/2026-12-11/5076320.jpg" alt="Carpet Daddy cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="PewPew Live 2 cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>地毯清洁模拟器</h3>
-            <p>Carpet Daddy</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Cheltenham Interactive LTD</span></div>
+            <h3>PewPew Live 2</h3>
+            <p>PewPew Live 2</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
           </div>
-          <div class="score level-low"><b>44</b><span>Low</span></div>
+          <div class="score level-low"><b>34</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日发售的第一人称清洁模拟；官方商店页与 SteamDB 均显示 12/11 档期，轻量题材有短视频传播空间。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>清洁</span><span>工作模拟</span><span>休闲</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5076320"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5076320"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>298</em></span><span class=""><b>热度</b><em>SteamDB 关注 +106 / 7 日；12/11 发售</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>射击</span><span>街机</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 发售窗口</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/5076320/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/5076320" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=PewPew%20Live%202" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=PewPew%20Live%202" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Pinsolvent" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>WORLD EATER</strong>
-          <small>WORLD EATER</small>
+          <strong>Pinsolvent</strong>
+          <small>Pinsolvent</small>
         </span>
-        
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Pinsolvent cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>WORLD EATER</h3>
-            <p>WORLD EATER</p>
-            <div class="title-meta"><span>上线 2026-12-11</span></div>
+            <h3>Pinsolvent</h3>
+            <p>Pinsolvent</p>
+            <div class="title-meta"><span>上线 2026-12-12</span></div>
           </div>
-          <div class="score level-medium"><b>56</b><span>Medium</span></div>
+          <div class="score level-low"><b>37</b><span>Low</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>Steam 当日发售列表中的合作自动化项目；缺少可可靠归属的公开关注与在线指标，保留未公开。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>合作</span><span>自动化</span><span>采矿</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>28,069,819</em></span><span class="" data-review-count data-appid="未公开"><b>评论</b><em>刷新中</em></span><span class=""><b>热度</b><em>Steam 当日候选池</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>独立</span><span>休闲</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>Steam 12/12 发售窗口</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>当前在线人数高</span><span>多人/合作传播性好</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：低门槛试玩或轻量入口；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://store.steampowered.com/search/?term=WORLD%20EATER" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Pinsolvent" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Pinsolvent" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article></div>
@@ -1702,6 +1766,82 @@
         <p></p>
       </div>
       <div class="grid">
+    <article class="game-card" style="--accent:#6b7c2f">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Drunken%20Goddess%20Reflux" target="_blank" rel="noreferrer">
+        <span class="cover-copy">
+          <b>Released</b>
+          <strong>醉女神回流</strong>
+          <small>Drunken Goddess Reflux</small>
+        </span>
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Drunken Goddess Reflux cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
+      </a>
+      <div class="card-body">
+        <div class="title-row">
+          <div>
+            <h3>醉女神回流</h3>
+            <p>Drunken Goddess Reflux</p>
+            <div class="title-meta"><span>上线 2026-12-10</span></div>
+          </div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
+        </div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>Roguelike</span><span>动作</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="未公开"><b>在线</b><em>128,399（12/10 报道峰值）</em></span><span class=""><b>关注</b><em>61,147</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #1</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +22,342 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
+        
+    <div class="chip-block chip-block-reasons">
+      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+    </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
+        <div class="actions">
+          <a href="https://store.steampowered.com/search/?term=Drunken%20Goddess%20Reflux" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Drunken%20Goddess%20Reflux" target="_blank" rel="noreferrer">联系</a>
+        </div>
+      </div>
+    </article>
+    <article class="game-card" style="--accent:#6b7c2f">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Warhammer%2040%2C000%3A%20Dawn%20of%20War%20IV" target="_blank" rel="noreferrer">
+        <span class="cover-copy">
+          <b>Released</b>
+          <strong>战锤 40,000：战争黎明 IV</strong>
+          <small>Warhammer 40,000: Dawn of War IV</small>
+        </span>
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Warhammer 40,000: Dawn of War IV cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
+      </a>
+      <div class="card-body">
+        <div class="title-row">
+          <div>
+            <h3>战锤 40,000：战争黎明 IV</h3>
+            <p>Warhammer 40,000: Dawn of War IV</p>
+            <div class="title-meta"><span>上线 2026-12</span></div>
+          </div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
+        </div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>RTS</span><span>策略</span><span>战锤</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>132,396</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #2</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +17,211 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
+        
+    <div class="chip-block chip-block-reasons">
+      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
+    </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
+        <div class="actions">
+          <a href="https://store.steampowered.com/search/?term=Warhammer%2040%2C000%3A%20Dawn%20of%20War%20IV" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Warhammer%2040%2C000%3A%20Dawn%20of%20War%20IV" target="_blank" rel="noreferrer">联系</a>
+        </div>
+      </div>
+    </article>
     <article class="game-card" style="--accent:#d75b39">
       <a class="cover" href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">
         <span class="cover-copy">
@@ -1709,7 +1849,7 @@
           <strong>Defilade</strong>
           <small>Defilade</small>
         </span>
-        <img src="assets/covers/2026-12-11/5246700.jpg" alt="Defilade cover" loading="lazy" onerror="this.remove()">
+        <img src="assets/covers/2026-12-12/5246700.jpg" data-fallback="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/318c61bb0156ded3e25429d95f92d09a50b56f8c/header.jpg?t=1795706388" alt="Defilade cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
@@ -1718,18 +1858,16 @@
             <p>Defilade</p>
             <div class="title-meta"><span>上线 2026-12-15</span><span>RBGames</span></div>
           </div>
-          <div class="score level-medium"><b>54</b><span>Medium</span></div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>SteamDB 今日关注增长榜持续居前，12/15 早期体验发售在即；这是连续热度跟踪，不是今日首次建页。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>RTS</span><span>战术</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="5246700"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="5246700"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>44,637</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #1</em></span><span class=""><b>热度</b><em>SteamDB 关注增长 +11,606 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>RTS</span><span>策略</span><span>战术</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>44,637</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #3</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +11,606 / 7 日；连续跟踪项</em></span></div></div>
+        
         
     <div class="chip-block chip-block-reasons">
       <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；新商店页处于愿望单积累期；多日连续进入监测池；曾位于分类头部。</p>
         <div class="actions">
           <a href="https://store.steampowered.com/app/5246700/" target="_blank" rel="noreferrer">Steam</a>
           <a href="https://steamcommunity.com/app/5246700" target="_blank" rel="noreferrer">联系</a>
@@ -1737,138 +1875,78 @@
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/4200960/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=HUNGER" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>神偷：黑暗计划 重制版</strong>
-          <small>Thief: The Dark Project Remastered</small>
+          <strong>HUNGER</strong>
+          <small>HUNGER</small>
         </span>
-        <img src="assets/covers/2026-12-11/4200960.jpg" alt="Thief: The Dark Project Remastered cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="HUNGER cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>神偷：黑暗计划 重制版</h3>
-            <p>Thief: The Dark Project Remastered</p>
-            <div class="title-meta"><span>上线 2026-12-03</span><span>Nightdive Studios, Looking Glass Studios</span><span>Atari, Eidos Interactive</span></div>
+            <h3>HUNGER</h3>
+            <p>HUNGER</p>
+            <div class="title-meta"><span>上线 2026-12</span></div>
           </div>
           <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>12/03 发售后公开关注仍增加 2,425 / 7 日；连续热度跟踪，不伪装为今日新项目。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>潜行</span><span>沉浸式模拟</span><span>重制</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4200960"><b>在线</b><em>218</em></span><span class="" data-review-count data-appid="4200960"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>11,321</em></span><span class=""><b>热度</b><em>SteamDB 关注 +2,425 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>PvPvE</span><span>生存</span><span>动作</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>78,295</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #4</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +9,032 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已发布，可观察真实在线</span><span>曾位于分类头部</span></div>
+      <div class="reasons"><span>7日关注增长强</span><span>关注基数高</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；关注基数高；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/4200960/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4200960" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=HUNGER" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=HUNGER" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article>
     <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/3384600/" target="_blank" rel="noreferrer">
+      <a class="cover" href="https://store.steampowered.com/search/?term=Dirt%20Town" target="_blank" rel="noreferrer">
         <span class="cover-copy">
           <b>Released</b>
-          <strong>雷顿教授与蒸汽新世界</strong>
-          <small>Professor Layton and the New World of Steam</small>
+          <strong>Dirt Town</strong>
+          <small>Dirt Town</small>
         </span>
-        <img src="assets/covers/2026-12-11/3384600.jpg" alt="Professor Layton and the New World of Steam cover" loading="lazy" onerror="this.remove()">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/未公开/header.jpg" alt="Dirt Town cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
       </a>
       <div class="card-body">
         <div class="title-row">
           <div>
-            <h3>雷顿教授与蒸汽新世界</h3>
-            <p>Professor Layton and the New World of Steam</p>
-            <div class="title-meta"><span>上线 2026-12-09</span><span>LEVEL5 Inc.</span></div>
+            <h3>Dirt Town</h3>
+            <p>Dirt Town</p>
+            <div class="title-meta"><span>上线 2026-12</span></div>
           </div>
-          <div class="score level-medium"><b>56</b><span>Medium</span></div>
+          <div class="score level-medium"><b>57</b><span>Medium</span></div>
         </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>12/09 发售后仍处 SteamDB 关注增长前列；连续跟踪项，不作为今日新发售。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>解谜</span><span>冒险</span><span>剧情</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="3384600"><b>在线</b><em>1,498</em></span><span class="" data-review-count data-appid="3384600"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>4,611</em></span><span class=""><b>热度</b><em>SteamDB 关注 +2,118 / 7 日；连续跟踪项</em></span></div></div>
+        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>犯罪</span><span>独立</span></div></div>
+        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>17,647</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>SteamDB Trending Followers #6</em></span><span class=""><b>榜单/热度信号</b><em>SteamDB 关注 +7,236 / 7 日；连续跟踪项</em></span></div></div>
+        
+    <div class="price-overview price-unavailable" data-price-overview data-appid="未公开">
+      <span class="price-label">国区售价</span>
+      
+      <strong>价格未公开</strong>
+      
+    </div>
         
     <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已有稳定在线</span><span>已发布，可观察真实在线</span></div>
+      <div class="reasons"><span>7日关注增长强</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
     </div>
+        <p class="summary">推荐理由：7日关注增长强；已发布，可观察真实在线；多日连续进入监测池；生命周期阶段发生变化；曾位于分类头部。</p>
         <div class="actions">
-          <a href="https://store.steampowered.com/app/3384600/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3384600" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/2799050/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>哀潮</strong>
-          <small>Mourning Tide</small>
-        </span>
-        <img src="assets/covers/2026-12-11/2799050.jpg" alt="Mourning Tide cover" loading="lazy" onerror="this.remove()">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>哀潮</h3>
-            <p>Mourning Tide</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>Liquid Squid</span><span>Black Lantern Collective</span></div>
-          </div>
-          <div class="score level-medium"><b>50</b><span>Medium</span></div>
-        </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日发售的钓鱼恐怖叙事作品；SteamDB 公开 1,568 关注、近 7 日 +359，首发口碑值得跟踪。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>钓鱼</span><span>恐怖</span><span>洛夫克拉夫特</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="2799050"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="2799050"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>1,568</em></span><span class=""><b>热度</b><em>SteamDB 关注 +359 / 7 日；12/11 发售</em></span></div></div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
-    </div>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/2799050/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/2799050" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>Flightline：航空公司模拟</strong>
-          <small>Flightline: Airline Sim</small>
-        </span>
-        <img src="assets/covers/2026-12-11/4745300.jpg" alt="Flightline: Airline Sim cover" loading="lazy" onerror="this.remove()">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Flightline：航空公司模拟</h3>
-            <p>Flightline: Airline Sim</p>
-            <div class="title-meta"><span>上线 2026-12-11</span><span>The Runner Duck</span></div>
-          </div>
-          <div class="score level-medium"><b>50</b><span>Medium</span></div>
-        </div>
-        <div class="analysis-block">
-          <b>推荐理由</b>
-          <p>今日上线的航空公司经营模拟；公开关注增幅 +483 / 7 日，适合观察垂类模拟玩家的首发转化。</p>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>管理</span><span>模拟</span><span>航空</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4745300"><b>在线</b><em>刷新中</em></span><span class="" data-review-count data-appid="4745300"><b>评论</b><em>刷新中</em></span><span class=""><b>关注</b><em>865</em></span><span class=""><b>热度</b><em>SteamDB 关注 +483 / 7 日；12/11 发售</em></span></div></div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>曾位于分类头部</span></div>
-    </div>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4745300/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4745300" target="_blank" rel="noreferrer">联系</a>
+          <a href="https://store.steampowered.com/search/?term=Dirt%20Town" target="_blank" rel="noreferrer">Steam</a>
+          <a href="https://store.steampowered.com/search/?term=Dirt%20Town" target="_blank" rel="noreferrer">联系</a>
         </div>
       </div>
     </article></div>
@@ -1902,6 +1980,8 @@
     const liveAppids = [...new Set(livePlayerNodes.map((node) => node.dataset.appid).filter(Boolean))];
     const liveReviewNodes = [...document.querySelectorAll("[data-review-count][data-appid]")];
     const liveReviewAppids = [...new Set(liveReviewNodes.map((node) => node.dataset.appid).filter(Boolean))];
+    const livePriceNodes = [...document.querySelectorAll("[data-price-overview][data-appid]")];
+    const livePriceAppids = [...new Set(livePriceNodes.map((node) => node.dataset.appid).filter(Boolean))];
 
     function setLivePlayers(appid, playerCount) {
       for (const node of livePlayerNodes.filter((item) => item.dataset.appid === appid)) {
@@ -1916,6 +1996,55 @@
       for (const node of liveReviewNodes.filter((item) => item.dataset.appid === appid)) {
         const value = node.querySelector("em");
         if (value) value.textContent = formatLiveNumber(reviewCount);
+        node.title = "页面打开时实时刷新";
+        node.dataset.live = "true";
+      }
+    }
+
+    function formatSteamAmount(value, currency = "CNY") {
+      if (value === null || value === undefined || value === "") return "";
+
+      const number = Number(value);
+      if (!Number.isFinite(number)) return "";
+
+      try {
+        return new Intl.NumberFormat("zh-CN", {
+          style: "currency",
+          currency,
+          currencyDisplay: "narrowSymbol"
+        }).format(number / 100);
+      } catch {
+        return `${currency} ${(number / 100).toFixed(2)}`;
+      }
+    }
+
+    function appendPricePart(node, tagName, className, text) {
+      if (!text) return;
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = text;
+      node.append(element);
+    }
+
+    function setLivePrices(appid, price) {
+      for (const node of livePriceNodes.filter((item) => item.dataset.appid === appid)) {
+        const discount = Number(price.discount_percent ?? 0);
+        const hasFinalPrice = price.final !== null && price.final !== undefined && Number.isFinite(Number(price.final));
+        const isFree = price.is_free || (hasFinalPrice && Number(price.final) === 0);
+        const finalText = isFree ? "免费开玩" : price.final_formatted || formatSteamAmount(price.final, price.currency || "CNY");
+        const initialText = discount > 0 ? price.initial_formatted || formatSteamAmount(price.initial, price.currency || "CNY") : "";
+
+        if (!finalText) continue;
+
+        node.replaceChildren();
+        node.classList.toggle("price-discounted", discount > 0);
+        node.classList.toggle("price-standard", !isFree && discount <= 0);
+        node.classList.toggle("price-free", isFree);
+        node.classList.remove("price-unavailable");
+        appendPricePart(node, "span", "price-label", discount > 0 ? "国区折扣" : "国区售价");
+        if (discount > 0) appendPricePart(node, "span", "price-discount", `-${discount}%`);
+        appendPricePart(node, "strong", "", finalText);
+        appendPricePart(node, "del", "", initialText);
         node.title = "页面打开时实时刷新";
         node.dataset.live = "true";
       }
@@ -1970,6 +2099,53 @@
       return null;
     }
 
+    function parseLivePrice(data, appid) {
+      const details = data?.[appid]?.data;
+      const price = details?.price_overview;
+
+      if (price) {
+        return {
+          currency: price.currency || "CNY",
+          initial: Number.isFinite(Number(price.initial)) ? Number(price.initial) : null,
+          final: Number.isFinite(Number(price.final)) ? Number(price.final) : null,
+          discount_percent: Number.isFinite(Number(price.discount_percent)) ? Number(price.discount_percent) : 0,
+          initial_formatted: price.initial_formatted || "",
+          final_formatted: price.final_formatted || "",
+          is_free: Number(price.final) === 0
+        };
+      }
+
+      if (details?.is_free) {
+        return {
+          currency: "CNY",
+          initial: 0,
+          final: 0,
+          discount_percent: 0,
+          initial_formatted: "",
+          final_formatted: "免费开玩",
+          is_free: true
+        };
+      }
+
+      return null;
+    }
+
+    async function fetchLivePrice(appid) {
+      const steamUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(appid)}&filters=price_overview&cc=cn&l=schinese`;
+      const urls = [
+        steamUrl,
+        `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(steamUrl)}`
+      ];
+
+      for (const url of urls) {
+        const data = await fetchJsonWithTimeout(url);
+        const price = parseLivePrice(data, appid);
+        if (price) return price;
+      }
+
+      return null;
+    }
+
     async function refreshLiveValues(appids, fetcher, setter) {
       const concurrency = 4;
       for (let index = 0; index < appids.length; index += concurrency) {
@@ -1986,6 +2162,9 @@
     }
     if (liveReviewAppids.length > 0) {
       refreshLiveValues(liveReviewAppids, fetchLiveReviews, setLiveReviews);
+    }
+    if (livePriceAppids.length > 0) {
+      refreshLiveValues(livePriceAppids, fetchLivePrice, setLivePrices);
     }
   </script>
 </body>
