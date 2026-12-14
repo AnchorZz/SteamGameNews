@@ -1012,6 +1012,25 @@ dd {
   }
 }
 
+.art:has(img) .cover-label {
+  display: none;
+}
+.art .cover-label {
+  max-width: 85%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: #e0f0fc;
+  font:
+    700 17px/1.25 system-ui,
+    sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.leader .cover-label {
+  font-size: 10px;
+}
 .card .art:not(:has(img)) {
   filter: hue-rotate(var(--hue));
   background:

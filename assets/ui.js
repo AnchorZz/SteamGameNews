@@ -124,10 +124,11 @@ document.addEventListener("click", (event) => {
   }
 });
 function fallback(img) {
-  if (img.dataset.backup && img.getAttribute("src") !== img.dataset.backup) {
-    img.src = img.dataset.backup;
-    delete img.dataset.backup;
-  } else img.remove();
+  const sources = (img.dataset.backup || "").split(" ").filter(Boolean);
+  const next = sources.shift();
+  if (!next) return img.remove();
+  img.dataset.backup = sources.join(" ");
+  img.src = next;
 }
 document.addEventListener(
   "error",
