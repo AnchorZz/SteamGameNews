@@ -1,1789 +1,339 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026-05-18 Steam 推荐归档</title>
-  <style>
-    :root {
-      --bg: #f5f8fb;
-      --ink: #101828;
-      --muted: #667085;
-      --soft: #f8fafc;
-      --line: #dde6ef;
-      --panel: #ffffff;
-      --brand: #08799c;
-      --brand-strong: #075d78;
-      --hot: #ff6b4a;
-      --gold: #f8b720;
-      --good: #168557;
-      --shadow: 0 18px 42px rgba(16, 24, 40, 0.08);
-      --shadow-soft: 0 8px 22px rgba(16, 24, 40, 0.07);
-      --radius: 8px;
-    }
-    * { box-sizing: border-box; }
-    html { background: var(--bg); }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, #f8fbfd 0, #eef5f8 420px, var(--bg) 100%);
-      font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
-      text-rendering: optimizeLegibility;
-    }
-    .shell { max-width: 1520px; margin: 0 auto; padding: 0 20px 54px; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin: 0 -20px;
-      padding: 14px 28px 0;
-      min-height: 66px;
-      border-bottom: 1px solid rgba(221,230,239,0.92);
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(18px);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 214px;
-      color: #111827;
-      font-weight: 900;
-      letter-spacing: 0;
-      font-size: 20px;
-    }
-    .brand::before {
-      content: "";
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background:
-        linear-gradient(135deg, #0b6d8a 0 48%, transparent 48% 56%, #1e293b 56% 100%);
-      box-shadow: 0 8px 18px rgba(8, 121, 156, 0.20);
-    }
-    nav {
-      display: flex;
-      align-self: stretch;
-      align-items: stretch;
-      gap: 26px;
-      min-width: 0;
-      flex: 1;
-    }
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      color: #475467;
-      text-decoration: none;
-      padding: 0 2px 14px;
-      border-bottom: 3px solid transparent;
-      border-radius: 0;
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: border-color 160ms ease, color 160ms ease;
-    }
-    nav a.active, nav a:hover {
-      color: var(--brand);
-      border-bottom-color: var(--brand);
-      background: transparent;
-      box-shadow: none;
-      transform: none;
-    }
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.62fr);
-      gap: 28px;
-      align-items: center;
-      min-height: 260px;
-      margin: 0 -20px;
-      padding: 30px 48px 28px;
-      overflow: hidden;
-      border: 0;
-      border-radius: 0;
-      background:
-        linear-gradient(90deg, rgba(248,251,253,0.98) 0%, rgba(248,251,253,0.92) 40%, rgba(248,251,253,0.70) 66%, rgba(248,251,253,0.92) 100%),
-        var(--hero-image),
-        linear-gradient(135deg, #f5f9fb, #dbe8ef);
-      background-position: center;
-      background-size: cover;
-      box-shadow: inset 0 -1px 0 var(--line);
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 1px;
-      background:
-        linear-gradient(90deg, transparent, rgba(8,121,156,0.30), transparent);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      left: 38%;
-      bottom: 0;
-      width: 28%;
-      height: 48%;
-      background: linear-gradient(180deg, rgba(8,121,156,0.00), rgba(8,121,156,0.12));
-      clip-path: polygon(42% 0, 100% 100%, 0 100%);
-      pointer-events: none;
-    }
-    .hero > * { position: relative; z-index: 1; }
-    .hero-kicker {
-      margin: 0 0 12px;
-      color: var(--brand-strong);
-      font-size: 15px;
-      font-weight: 700;
-    }
-    h1 {
-      margin: 0;
-      max-width: 760px;
-      color: #101828;
-      font-size: clamp(34px, 3.6vw, 52px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-    h1 em {
-      color: var(--brand);
-      font-style: normal;
-    }
-    .hero-date {
-      display: block;
-      margin-top: 6px;
-      color: #26364b;
-      font-size: 0.58em;
-      line-height: 1.15;
-      font-weight: 800;
-    }
-    .subtitle { max-width: 720px; margin: 14px 0 0; color: #475467; line-height: 1.65; font-size: 16px; }
-    .hero-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 18px;
-      min-height: 38px;
-      padding: 0 20px;
-      border-radius: var(--radius);
-      color: #fff;
-      background: var(--brand);
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 14px 26px rgba(8, 121, 156, 0.22);
-    }
-    .quick-stats {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-    .quick-stats span {
-      display: grid;
-      align-content: center;
-      min-height: 58px;
-      padding: 12px 16px 12px 52px;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,0.88);
-      box-shadow: var(--shadow-soft);
-      color: #344054;
-      font-size: 14px;
-      font-weight: 800;
-      backdrop-filter: blur(10px);
-    }
-    .quick-stats span::before {
-      content: "";
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      transform: translateY(-50%);
-      background: linear-gradient(135deg, var(--brand), #15a9b8);
-      box-shadow: 0 9px 18px rgba(8, 121, 156, 0.18);
-    }
-    .quick-stats span:nth-child(2)::before { background: linear-gradient(135deg, #ff745e, #ffb347); }
-    .quick-stats span:nth-child(3)::before { background: linear-gradient(135deg, #0b8db3, #38bdf8); }
-    .quick-stats span:nth-child(4)::before { background: linear-gradient(135deg, #f8b720, #ffd166); }
-    .section-band { padding-top: 36px; }
-    .section-head, .panel-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
-      padding: 0 2px;
-    }
-    .section-head h2, .panel-head h2 {
-      margin: 0;
-      font-size: 28px;
-      line-height: 1.16;
-      letter-spacing: 0;
-    }
-    .section-head h2::before, .panel-head h2::before {
-      content: "";
-      display: inline-block;
-      width: 10px;
-      height: 22px;
-      margin-right: 10px;
-      border-radius: 3px;
-      background: var(--accent, var(--brand));
-      vertical-align: -3px;
-    }
-    .section-head p { max-width: 720px; margin: 0; color: var(--muted); line-height: 1.6; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
-    }
-    .highlight-grid {
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    }
-    .game-card, .panel {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-    }
-    .game-card {
-      position: relative;
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-    }
-    .game-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(15,118,110,0.34);
-      box-shadow: 0 22px 52px rgba(15, 23, 42, 0.13);
-    }
-    .panel { padding: 18px; margin-top: 22px; }
-    .cover {
-      display: block;
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 460 / 215;
-      background: #1f2937;
-      border-bottom: 0;
-    }
-    .cover::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 22% 18%, rgba(255,255,255,0.32), transparent 30%),
-        linear-gradient(135deg, var(--accent), #242832 54%, #0f7173);
-    }
-    .cover::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 58%;
-      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(8,13,23,0.64));
-      pointer-events: none;
-      z-index: 3;
-    }
-    .cover img {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-    }
-    .cover-copy {
-      position: absolute;
-      inset: clamp(11px, 1.1vw, 16px);
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: clamp(5px, 0.58vw, 8px);
-      color: #fff;
-    }
-    .cover-copy b {
-      align-self: flex-start;
-      padding: clamp(4px, 0.46vw, 6px) clamp(7px, 0.66vw, 9px);
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: var(--radius);
-      background: rgba(8,13,23,0.34);
-      backdrop-filter: blur(8px);
-      font-size: clamp(9px, 0.7vw, 11px);
-      letter-spacing: 0;
-    }
-    .cover-copy strong {
-      display: -webkit-box;
-      max-width: 94%;
-      overflow: hidden;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow-wrap: anywhere;
-      font-size: clamp(21px, 1.62vw, 28px);
-      line-height: 1.14;
-      letter-spacing: 0;
-    }
-    .cover-copy small {
-      display: -webkit-box;
-      max-width: 94%;
-      overflow: hidden;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow-wrap: anywhere;
-      color: rgba(255,255,255,0.82);
-      font-size: clamp(11px, 0.94vw, 14px);
-      line-height: 1.35;
-    }
-    .card-body { padding: clamp(12px, 1.15vw, 17px); }
-    .title-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: clamp(8px, 0.8vw, 12px);
-      align-items: start;
-    }
-    h3 {
-      margin: 0;
-      overflow-wrap: anywhere;
-      font-size: clamp(18px, 1.34vw, 23px);
-      line-height: 1.2;
-      letter-spacing: 0;
-    }
-    .rank {
-      display: inline-flex;
-      margin-right: clamp(5px, 0.5vw, 8px);
-      color: var(--accent);
-      font-size: clamp(15px, 1.05vw, 18px);
-    }
-    .title-row p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      overflow-wrap: anywhere;
-      font-size: clamp(13px, 1vw, 16px);
-      line-height: 1.42;
-    }
-    .title-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: clamp(6px, 0.55vw, 8px);
-      margin-top: clamp(8px, 0.75vw, 10px);
-      color: #52606f;
-      font-size: clamp(11px, 0.8vw, 12px);
-      line-height: 1.4;
-    }
-    .title-meta span {
-      display: inline-flex;
-      align-items: center;
-      min-height: clamp(21px, 1.55vw, 24px);
-      padding: clamp(3px, 0.38vw, 4px) clamp(6px, 0.58vw, 8px);
-      border: 1px solid #e0e5eb;
-      border-radius: var(--radius);
-      background: var(--soft);
-    }
-    .score {
-      display: grid;
-      place-items: center;
-      min-width: clamp(48px, 3.6vw, 58px);
-      padding: clamp(6px, 0.62vw, 8px);
-      border-radius: var(--radius);
-      color: #fff;
-      background: #6c7685;
-      box-shadow: 0 10px 18px rgba(17, 24, 39, 0.12);
-    }
-    .score b { font-size: clamp(20px, 1.42vw, 24px); line-height: 1; }
-    .score span { margin-top: 3px; font-size: clamp(9px, 0.72vw, 11px); font-weight: 800; }
-    .level-high { background: linear-gradient(180deg, #d45537, #a93425); }
-    .level-medium { background: linear-gradient(180deg, #16867d, #115e59); }
-    .level-low { background: #6c7685; }
-    .chip-block {
-      margin-top: clamp(10px, 0.92vw, 14px);
-      padding: clamp(8px, 0.78vw, 11px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-    .chip-block-tags {
-      border-color: #dce4ef;
-      background: linear-gradient(180deg, #fbfcff, #f3f6fb);
-    }
-    .chip-block-metrics {
-      border-color: #c8e0df;
-      background: linear-gradient(180deg, #f7fbfb, #eef7f6);
-    }
-    .chip-block-reasons {
-      border-color: #ddd4e9;
-      background: linear-gradient(180deg, #fbf9ff, #f3eefb);
-    }
-    .tags, .metrics, .reasons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: clamp(6px, 0.58vw, 8px);
-    }
-    .tags span, .metrics span, .reasons span {
-      display: inline-flex;
-      align-items: center;
-      min-height: clamp(27px, 2vw, 32px);
-      padding: clamp(5px, 0.55vw, 7px) clamp(8px, 0.72vw, 10px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fbfcfd;
-      overflow-wrap: anywhere;
-      font-size: clamp(11px, 0.88vw, 13px);
-    }
-    .tags span {
-      border-color: #cfd8e6;
-      color: #253247;
-      background: #ffffff;
-      box-shadow: inset 0 -1px 0 rgba(37, 50, 71, 0.06);
-    }
-    .metrics span {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: clamp(4px, 0.46vw, 6px);
-      border-color: #bfdcda;
-      color: #174845;
-      background: #ffffff;
-    }
-    .metrics b {
-      color: var(--brand-strong);
-      font-size: clamp(10px, 0.78vw, 12px);
-    }
-    .metrics em {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      color: #17202a;
-      font-style: normal;
-      font-weight: 700;
-    }
-    .metrics .metric-rank {
-      border-color: #e4d2bf;
-      color: #704113;
-      background: #fff7ed;
-      box-shadow: inset 3px 0 0 var(--gold);
-    }
-    .metrics .metric-rank b {
-      color: #a45215;
-    }
-    .price-overview {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: clamp(6px, 0.58vw, 8px);
-      margin-top: clamp(10px, 0.92vw, 14px);
-      padding: clamp(9px, 0.82vw, 12px);
-      border: 1px solid #e6d0b8;
-      border-radius: var(--radius);
-      color: #3e2b15;
-      background: linear-gradient(180deg, #fffaf2, #fff3df);
-    }
-    .price-label {
-      color: #7a5122;
-      font-size: clamp(11px, 0.8vw, 12px);
-      font-weight: 800;
-    }
-    .price-overview strong {
-      color: #171f2b;
-      font-size: clamp(17px, 1.25vw, 21px);
-      line-height: 1;
-    }
-    .price-overview del {
-      color: #7b8794;
-      font-size: clamp(11px, 0.84vw, 13px);
-      text-decoration-thickness: 1px;
-    }
-    .price-discount {
-      padding: 4px 7px;
-      border-radius: var(--radius);
-      color: #fff;
-      background: #b64b22;
-      font-size: clamp(11px, 0.82vw, 13px);
-      font-weight: 900;
-      line-height: 1;
-    }
-    .price-free {
-      border-color: #b9d8d5;
-      color: #124844;
-      background: linear-gradient(180deg, #f4fbfa, #e6f4f2);
-    }
-    .price-unavailable {
-      border-color: #d8dee8;
-      color: #52606f;
-      background: #f8fafc;
-    }
-    .price-unavailable strong {
-      color: #52606f;
-      font-size: clamp(14px, 1vw, 16px);
-    }
-    .reasons span {
-      border-color: #d4c9e4;
-      color: #3c2f5c;
-      background: #ffffff;
-      box-shadow: inset 3px 0 0 #8b6bb8;
-    }
-    .summary {
-      margin: clamp(10px, 0.92vw, 14px) 0 0;
-      padding: clamp(9px, 0.86vw, 12px);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
-      border: 1px solid #e2e8f0;
-      color: #27313d;
-      overflow-wrap: anywhere;
-      font-size: clamp(13px, 0.96vw, 16px);
-      line-height: 1.58;
-    }
-    .actions {
-      display: flex;
-      gap: clamp(6px, 0.58vw, 8px);
-      margin-top: clamp(10px, 0.92vw, 14px);
-    }
-    .actions a {
-      flex: 1;
-      text-align: center;
-      color: #fff;
-      background: var(--brand);
-      text-decoration: none;
-      padding: clamp(8px, 0.75vw, 10px) clamp(10px, 0.86vw, 12px);
-      border-radius: var(--radius);
-      font-size: clamp(13px, 0.95vw, 16px);
-      font-weight: 800;
-      transition: transform 160ms ease, filter 160ms ease;
-    }
-    .actions a:hover { transform: translateY(-1px); filter: brightness(1.04); }
-    .actions a + a { background: #303847; }
-    .leader-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-      padding-top: 28px;
-    }
-    .expandable-leaders {
-      grid-template-columns: 1fr;
-      max-width: 1180px;
-      margin: 0 auto;
-    }
-    .rank-list { display: grid; gap: 8px; }
-    .rank-row {
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr) 58px;
-      gap: 12px;
-      align-items: center;
-      width: 100%;
-      min-height: 60px;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      color: var(--ink);
-      background: rgba(255,255,255,0.88);
-      cursor: pointer;
-      font: inherit;
-      text-align: left;
-      appearance: none;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset;
-      transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-    }
-    .rank-row:hover, .rank-row[aria-expanded="true"] {
-      border-color: #9dc4c2;
-      background: #f4fbfa;
-      transform: translateY(-1px);
-    }
-    .rank-row[aria-expanded="true"] {
-      box-shadow: inset 4px 0 0 var(--brand), var(--shadow-soft);
-    }
-    .rank-num, .rank-score {
-      display: grid;
-      place-items: center;
-      min-height: 34px;
-      border-radius: var(--radius);
-      color: #fff;
-      background: #303847;
-      font-weight: 800;
-    }
-    .rank-score { background: var(--hot); }
-    .rank-main { min-width: 0; }
-    .rank-main b {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .rank-main small {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 8px;
-      margin-top: 4px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .rank-detail {
-      display: inline-flex;
-      align-items: center;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .rank-detail:not(:last-child)::after {
-      content: "·";
-      margin-left: 8px;
-      color: #98a2ae;
-    }
-    .rank-detail em {
-      color: #1f2937;
-      font-style: normal;
-      font-weight: 800;
-    }
-    .rank-preview {
-      margin: 10px 0 16px;
-      padding-left: 0;
-    }
-    .rank-preview-card {
-      display: grid;
-      grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
-      align-items: start;
-      width: 100%;
-      overflow: hidden;
-      border: 1px solid #d9e2ea;
-      border-radius: var(--radius);
-      background: #ffffff;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
-    }
-    .rank-preview-side {
-      min-width: 0;
-      display: grid;
-      align-content: start;
-      border-right: 4px solid var(--accent);
-      background: #f8fafc;
-    }
-    .rank-preview-media {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      aspect-ratio: 460 / 215;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 22% 18%, rgba(255,255,255,0.32), transparent 30%),
-        linear-gradient(135deg, var(--accent), #242832 54%, #0f7173);
-      border-bottom: 4px solid var(--accent);
-    }
-    .rank-preview-media::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 48%;
-      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.48));
-      pointer-events: none;
-    }
-    .rank-preview-media img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 460 / 215;
-      object-fit: contain;
-    }
-    .rank-preview-media img.is-missing {
-      display: none;
-    }
-    .rank-preview-media span {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      z-index: 1;
-      padding: 6px 9px;
-      border: 1px solid rgba(255,255,255,0.28);
-      border-radius: var(--radius);
-      color: #fff;
-      background: rgba(0,0,0,0.28);
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .rank-preview-side-panel {
-      display: grid;
-      gap: 10px;
-      padding: 12px;
-      background:
-        linear-gradient(180deg, rgba(248,250,252,0.92), rgba(255,255,255,0.98));
-    }
-    .rank-preview-content {
-      min-width: 0;
-      display: grid;
-      align-content: start;
-      gap: 12px;
-      padding: 16px;
-    }
-    .rank-preview-head {
-      min-width: 0;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: start;
-    }
-    .rank-preview-head h3 {
-      margin: 0;
-      font-size: 22px;
-      line-height: 1.28;
-      letter-spacing: 0;
-    }
-    .rank-preview-head p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-    }
-    .rank-preview-meta, .rank-preview-tags, .rank-preview-reasons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .rank-preview-meta { margin-top: 9px; }
-    .rank-preview-meta span, .rank-preview-tags span, .rank-preview-reasons span {
-      display: inline-flex;
-      align-items: center;
-      min-height: 28px;
-      padding: 6px 9px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fbfcfd;
-      color: #253247;
-      font-size: 12px;
-      line-height: 1.25;
-    }
-    .rank-preview-tags span {
-      border-color: #cfd8e6;
-      background: #ffffff;
-      font-size: 13px;
-    }
-    .rank-preview-reasons span {
-      border-color: #d4c9e4;
-      color: #3c2f5c;
-      background: #ffffff;
-      box-shadow: inset 3px 0 0 #8b6bb8;
-    }
-    .rank-preview-metrics {
-      padding: 10px;
-      border: 1px solid #c8e0df;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, #f7fbfb, #eef7f6);
-    }
-    .rank-preview-price {
-      margin-top: 0;
-    }
-    .rank-preview-summary {
-      margin: 0;
-      padding: 11px;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
-      border: 1px solid #e2e8f0;
-      color: #27313d;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .rank-preview-actions {
-      margin-top: 0;
-    }
-    .empty { color: var(--muted); padding: 12px; }
-    @media (max-width: 980px) {
-      .hero {
-        grid-template-columns: 1fr;
-        align-items: start;
-      }
-      .quick-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-        min-width: 0;
-      }
-    }
-    @media (max-width: 760px) {
-      .shell { padding: 0 12px 56px; }
-      .topbar {
-        margin: 0 -12px;
-        padding: 12px;
-        align-items: start;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .section-head { align-items: start; flex-direction: column; display: flex; }
-      .brand { min-width: 0; font-size: 18px; }
-      nav {
-        width: 100%;
-        gap: 0;
-        overflow-x: auto;
-        align-self: auto;
-      }
-      nav a {
-        flex: 0 0 auto;
-        min-height: 42px;
-        padding: 10px 14px 11px;
-        text-align: center;
-      }
-      .hero {
-        margin: 0 -12px;
-        padding: 22px 18px 20px;
-        min-height: 0;
-      }
-      h1 { font-size: clamp(30px, 8.8vw, 40px); }
-      .subtitle { font-size: 15px; }
-      .quick-stats { justify-content: flex-start; grid-template-columns: 1fr; }
-      .quick-stats span { min-height: 50px; padding: 10px 12px 10px 44px; font-size: 13px; }
-      .quick-stats span::before { left: 14px; width: 20px; height: 20px; }
-      .grid, .leader-grid, .highlight-grid { grid-template-columns: 1fr; }
-      .rank-row {
-        grid-template-columns: 34px minmax(0, 1fr) 50px;
-        gap: 9px;
-        min-height: 62px;
-      }
-      .rank-preview-card { grid-template-columns: 1fr; }
-      .rank-preview-side {
-        border-right: 0;
-      }
-      .rank-preview-media {
-        max-width: none;
-        aspect-ratio: 460 / 215;
-        border-right: 0;
-        border-bottom: 4px solid var(--accent);
-      }
-      .rank-preview-head {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .rank-preview-head .score {
-        width: fit-content;
-      }
-      dl div { grid-template-columns: 1fr; gap: 3px; }
-    }
-  </style>
-</head>
-<body>
-  <main class="shell">
-    <div class="topbar">
-      <div class="brand">SteamGameNews</div>
-      <nav><a class="" href="../../index.html">首页</a><a class="" href="../../week/index.html">本周</a><a class="" href="../../month/index.html">本月</a></nav>
-    </div>
-    <header class="hero" style="--hero-image:url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078200/header.jpg')">
-      <div>
-        <p class="hero-kicker">Steam 游戏趋势监测</p>
-        <h1>2026-05-18 Steam 推荐归档</h1>
-        <p class="subtitle">这是一份独立归档页，可以直接分享给别人查看当天完整卡片。</p>
-        <a class="hero-action" href="../../week/index.html">查看本周趋势 →</a>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>历史日报 · 2026-05-18 | SteamScope</title>
+  <link rel="stylesheet" href="../../assets/ui.css"><script defer src="../../assets/ui.js"></script></head><body>
+  <header><div class="wrap bar"><a class="logo" href="../../index.html" aria-label="SteamScope 首页"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="9"/><path d="M18 18 32 4"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg>Steam<span>Scope</span></a>
+  <nav><a href="../../index.html" >今日推荐</a><a href="../../week/index.html" >近 7 天</a><a href="../../month/index.html" >本月趋势</a><a href="../../archive/index.html" aria-current="page">日报归档</a></nav>
+  <div class="right"><span class="date"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4"/></svg>2026.05.18  周一</span><button id="saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg> 我的收藏 <b></b></button></div></div></header>
+  <main class="wrap">
+  <section class="explore"><div class="tools"><h2>2026-05-18 日报<small id="total" aria-live="polite"></small></h2><div class="daynav"><a href="../2026-05-17/index.html">上一期</a><a href="../2026-05-20/index.html">下一期</a></div>
+  <button id="rules" aria-label="查看评分规则"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v5m0-9v.5"/></svg>评分规则</button>
+  <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6"/></svg><input type="search" placeholder="搜索游戏、标签、开发商" aria-label="搜索游戏"></label>
+  <label class="sort"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h6"/></svg><select aria-label="排序"><option value="score">综合推荐</option><option value="gain">7 日新增</option><option value="followers">关注人数</option><option value="online">在线人数</option></select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label></div>
+  <div class="tabs"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="fresh" aria-pressed="false">首次收录</button><button data-filter="New Store" aria-pressed="false">商店页</button><button data-filter="Released" aria-pressed="false">已发售</button><button data-filter="Demo" aria-pressed="false">Demo</button><button data-filter="indie" aria-pressed="false">独立 Top 5</button><button data-filter="track" aria-pressed="false">持续跟踪</button></div><div class="grid"><article class="card" data-id="0" style="--hue:0deg" data-key="2483190" data-search="极限竞速：地平线 6 forza horizon 6 playground games xbox game studios 2483190 竞速 开放世界 驾驶 多人 模拟" data-kinds="Released|track||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="231469" data-date="2026-05-18">
+      <button class="open" data-details="0">
+        <span class="cover"><span class="art"><span>FO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/header.jpg"></span><span class="badge">已发售</span></span>
+        <span class="inner"><span class="title"><strong>极限竞速：地平线 6</strong><b class="score">48<small> 分</small></b></span>
+        <span class="tags">竞速<i>·</i>开放世界<i>·</i>驾驶</span>
+        <span class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 1 -6 0 3 3 0 0 1 6 0ZM5 20v-2q0-4 7-4t7 4v2M5 6q-4 2 0 5M2 18q0-4 3-4m14-8q4 2 0 5m3 7q0-4-3-4"/></svg>231,469 关注</span><span>愿望单 #2</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="2483190" aria-label="收藏 极限竞速：地平线 6" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="1" style="--hue:47deg" data-key="1962700" data-search="subnautica 2 subnautica 2 unknown worlds entertainment krafton, inc. 1962700 生存 开放世界 海洋 合作 冒险" data-kinds="New Store|track||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="246806" data-date="2026-05-18">
+      <button class="open" data-details="1">
+        <span class="cover"><span class="art"><span>SU</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>Subnautica 2</strong><b class="score">35<small> 分</small></b></span>
+        <span class="tags">生存<i>·</i>开放世界<i>·</i>海洋</span>
+        <span class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 1 -6 0 3 3 0 0 1 6 0ZM5 20v-2q0-4 7-4t7 4v2M5 6q-4 2 0 5M2 18q0-4 3-4m14-8q4 2 0 5m3 7q0-4-3-4"/></svg>246,806 关注</span><span>愿望单 #1</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="1962700" aria-label="收藏 Subnautica 2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="2" style="--hue:94deg" data-key="1816640" data-search="modern naval warfare modern naval warfare wave ops inc. matrix games 1816640 模拟 军事 海战 策略 硬核" data-kinds="Released|fresh||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="2">
+        <span class="cover"><span class="art"><span>MO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1816640/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1816640/header.jpg"></span><span class="badge">已发售</span></span>
+        <span class="inner"><span class="title"><strong>Modern Naval Warfare</strong><b class="score">22<small> 分</small></b></span>
+        <span class="tags">模拟<i>·</i>军事<i>·</i>海战</span>
+        <span class="facts"><span>愿望单 #139</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="1816640" aria-label="收藏 Modern Naval Warfare" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="3" style="--hue:141deg" data-key="3907380" data-search="the prince of tennis doki doki survival ~eternal passion! tie break game~ the prince of tennis doki doki survival ~eternal passion! tie break game~ konami digital entertainment konami digital entertainment 3907380 视觉小说 体育 动漫 剧情 女性主角" data-kinds="Released|fresh||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="3">
+        <span class="cover"><span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3907380/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3907380/header.jpg"></span><span class="badge">已发售</span></span>
+        <span class="inner"><span class="title"><strong>The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~</strong><b class="score">20<small> 分</small></b></span>
+        <span class="tags">视觉小说<i>·</i>体育<i>·</i>动漫</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-07-29</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="3907380" aria-label="收藏 The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="4" style="--hue:188deg" data-key="3751260" data-search="the blood of dawnwalker the blood of dawnwalker rebel wolves bandai namco entertainment 3751260 角色扮演 动作 黑暗奇幻 开放世界 单人" data-kinds="New Store|track||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="4">
+        <span class="cover"><span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>The Blood of Dawnwalker</strong><b class="score">18<small> 分</small></b></span>
+        <span class="tags">角色扮演<i>·</i>动作<i>·</i>黑暗奇幻</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-09-02</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="3751260" aria-label="收藏 The Blood of Dawnwalker" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="5" style="--hue:35deg" data-key="2001760" data-search="beast of reincarnation beast of reincarnation game freak fictions 2001760 动作 冒险 魂类 女性主角 第三人称" data-kinds="New Store|track||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="5">
+        <span class="cover"><span class="art"><span>BE</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>Beast of Reincarnation</strong><b class="score">15<small> 分</small></b></span>
+        <span class="tags">动作<i>·</i>冒险<i>·</i>魂类</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-08-03</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="2001760" aria-label="收藏 Beast of Reincarnation" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="6" style="--hue:82deg" data-key="3181970" data-search="dead as disco dead as disco brainwash gang brainwash gang 3181970 动作 节奏 格斗 独立 音乐" data-kinds="New Store|track|indie|||" data-indie="0" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="6">
+        <span class="cover"><span class="art"><span>DE</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3181970/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3181970/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>Dead as Disco</strong><b class="score">13<small> 分</small></b></span>
+        <span class="tags">动作<i>·</i>节奏<i>·</i>格斗</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="3181970" aria-label="收藏 Dead as Disco" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="7" style="--hue:129deg" data-key="3526710" data-search="everything is crab: the animal evolution roguelite everything is crab: the animal evolution roguelite 未公开 未公开 3526710 roguelite 动作 独立 进化 俯视角" data-kinds="New Store|track|indie|||" data-indie="3" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="7">
+        <span class="cover"><span class="art"><span>EV</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3526710/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3526710/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>Everything is Crab: The Animal Evolution Roguelite</strong><b class="score">11<small> 分</small></b></span>
+        <span class="tags">Roguelite<i>·</i>动作<i>·</i>独立</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="3526710" aria-label="收藏 Everything is Crab: The Animal Evolution Roguelite" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="8" style="--hue:176deg" data-key="3549240" data-search="motorslice motorslice regular studio regular studio 3549240 动作 平台 跑酷 独立 科幻" data-kinds="New Store|track|indie|||" data-indie="1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="8">
+        <span class="cover"><span class="art"><span>MO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3549240/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3549240/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>MOTORSLICE</strong><b class="score">11<small> 分</small></b></span>
+        <span class="tags">动作<i>·</i>平台<i>·</i>跑酷</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="3549240" aria-label="收藏 MOTORSLICE" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="9" style="--hue:23deg" data-key="3426150" data-search="i have no change i have no change pixoala pixoala 3426150 模拟 管理 独立 休闲 第一人称" data-kinds="New Store|track|indie|||" data-indie="2" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="9">
+        <span class="cover"><span class="art"><span>I </span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3426150/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3426150/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>I Have No Change</strong><b class="score">10<small> 分</small></b></span>
+        <span class="tags">模拟<i>·</i>管理<i>·</i>独立</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="3426150" aria-label="收藏 I Have No Change" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="10" style="--hue:70deg" data-key="2397510" data-search="dwarf eats mountain dwarf eats mountain 未公开 未公开 2397510 独立 动作 平台 物理 冒险" data-kinds="Released|fresh||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="10">
+        <span class="cover"><span class="art"><span>DW</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2397510/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2397510/header.jpg"></span><span class="badge">已发售</span></span>
+        <span class="inner"><span class="title"><strong>Dwarf Eats Mountain</strong><span class="muted">待核实</span></span>
+        <span class="tags">独立<i>·</i>动作<i>·</i>平台</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="2397510" aria-label="收藏 Dwarf Eats Mountain" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="11" style="--hue:117deg" data-key="3693650" data-search="thrifty business thrifty business the dusty pixel the dusty pixel 3693650 模拟 经营 休闲 独立 经济" data-kinds="Released|fresh||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="11">
+        <span class="cover"><span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3693650/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3693650/header.jpg"></span><span class="badge">已发售</span></span>
+        <span class="inner"><span class="title"><strong>Thrifty Business</strong><span class="muted">待核实</span></span>
+        <span class="tags">模拟<i>·</i>经营<i>·</i>休闲</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="3693650" aria-label="收藏 Thrifty Business" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="12" style="--hue:164deg" data-key="4078200" data-search="r-type dimensions iii r-type dimensions iii tozai games, inc. tozai games, inc. 4078200 横版射击 街机 复古 动作 科幻" data-kinds="New Store|fresh||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="12">
+        <span class="cover"><span class="art"><span>R-</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078200/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078200/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>R-Type Dimensions III</strong><span class="muted">待核实</span></span>
+        <span class="tags">横版射击<i>·</i>街机<i>·</i>复古</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4078200" aria-label="收藏 R-Type Dimensions III" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="13" style="--hue:11deg" data-key="4119360" data-search="it reaches it reaches 未公开 未公开 4119360 恐怖 动作 第一人称 射击 生存" data-kinds="Released|track||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="13">
+        <span class="cover"><span class="art"><span>IT</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4119360/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4119360/header.jpg"></span><span class="badge">已发售</span></span>
+        <span class="inner"><span class="title"><strong>It Reaches</strong><span class="muted">待核实</span></span>
+        <span class="tags">恐怖<i>·</i>动作<i>·</i>第一人称</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-05-17</span></span>
+        <small class="footnote">持续跟踪</small></span>
+      </button><button class="save round" data-save="4119360" aria-label="收藏 It Reaches" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="14" style="--hue:58deg" data-key="4165620" data-search="corsairs corsairs microids studio paris microids 4165620 策略 海盗 模拟 冒险 交易" data-kinds="New Store|fresh||||" data-indie="-1" data-gain="-1" data-online="-1" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="14">
+        <span class="cover"><span class="art"><span>CO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165620/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165620/header.jpg"></span><span class="badge">商店页</span></span>
+        <span class="inner"><span class="title"><strong>Corsairs</strong><span class="muted">待核实</span></span>
+        <span class="tags">策略<i>·</i>海盗<i>·</i>模拟</span>
+        <span class="facts"><span>暂无公开指标</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4165620" aria-label="收藏 Corsairs" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="15" style="--hue:105deg" data-key="4553790" data-search="scallywags demo scallywags demo 未公开 未公开 4553790 动作 冒险 海盗 合作 独立" data-kinds="Demo|fresh||||" data-indie="-1" data-gain="-1" data-online="0" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="15">
+        <span class="cover"><span class="art"><span>SC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4553790/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4553790/header.jpg"></span><span class="badge">试玩 Demo</span></span>
+        <span class="inner"><span class="title"><strong>Scallywags Demo</strong><span class="muted">待核实</span></span>
+        <span class="tags">动作<i>·</i>冒险<i>·</i>海盗</span>
+        <span class="facts"><span>0 在线</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4553790" aria-label="收藏 Scallywags Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="16" style="--hue:152deg" data-key="4655450" data-search="one last hand demo one last hand demo quicky games quicky games 4655450 策略 卡牌 独立 黑暗奇幻 回合制" data-kinds="Demo|fresh||||" data-indie="-1" data-gain="-1" data-online="0" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="16">
+        <span class="cover"><span class="art"><span>ON</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4655450/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4655450/header.jpg"></span><span class="badge">试玩 Demo</span></span>
+        <span class="inner"><span class="title"><strong>One Last Hand Demo</strong><span class="muted">待核实</span></span>
+        <span class="tags">策略<i>·</i>卡牌<i>·</i>独立</span>
+        <span class="facts"><span>0 在线</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4655450" aria-label="收藏 One Last Hand Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="17" style="--hue:199deg" data-key="4656230" data-search="dread admiral demo dread admiral demo 未公开 未公开 4656230 策略 海战 模拟 独立 回合制" data-kinds="Demo|fresh||||" data-indie="-1" data-gain="-1" data-online="0" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="17">
+        <span class="cover"><span class="art"><span>DR</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656230/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656230/header.jpg"></span><span class="badge">试玩 Demo</span></span>
+        <span class="inner"><span class="title"><strong>Dread Admiral Demo</strong><span class="muted">待核实</span></span>
+        <span class="tags">策略<i>·</i>海战<i>·</i>模拟</span>
+        <span class="facts"><span>0 在线</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4656230" aria-label="收藏 Dread Admiral Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="18" style="--hue:46deg" data-key="4682750" data-search="the birdsong tree demo the birdsong tree demo 未公开 未公开 4682750 休闲 解谜 自然 独立 放松" data-kinds="Demo|fresh||||" data-indie="-1" data-gain="-1" data-online="0" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="18">
+        <span class="cover"><span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4682750/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4682750/header.jpg"></span><span class="badge">试玩 Demo</span></span>
+        <span class="inner"><span class="title"><strong>The Birdsong Tree Demo</strong><span class="muted">待核实</span></span>
+        <span class="tags">休闲<i>·</i>解谜<i>·</i>自然</span>
+        <span class="facts"><span>0 在线</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4682750" aria-label="收藏 The Birdsong Tree Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article><article class="card" data-id="19" style="--hue:93deg" data-key="4714740" data-search="the edge of water demo the edge of water demo waves and bears waves and bears 4714740 冒险 探索 叙事 独立 休闲" data-kinds="Demo|fresh||||" data-indie="-1" data-gain="-1" data-online="0" data-followers="-1" data-date="2026-05-18">
+      <button class="open" data-details="19">
+        <span class="cover"><span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4714740/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4714740/header.jpg"></span><span class="badge">试玩 Demo</span></span>
+        <span class="inner"><span class="title"><strong>The Edge of Water Demo</strong><span class="muted">待核实</span></span>
+        <span class="tags">冒险<i>·</i>探索<i>·</i>叙事</span>
+        <span class="facts"><span>0 在线</span><span>2026-05-18</span></span>
+        <small class="footnote">首次收录</small></span>
+      </button><button class="save round" data-save="4714740" aria-label="收藏 The Edge of Water Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button>
+    </article></div><div id="empty" hidden>没有找到符合条件的游戏 <button id="clear">重置筛选</button></div></section><template id="item-0"><div class="detail">
+      <span class="art"><span>FO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/header.jpg"></span><div class="detailbody"><small>已发售 · 2026-05-18 快照</small>
+      <h2>极限竞速：地平线 6</h2><small>Forza Horizon 6</small>
+      <p>头部愿望单、竞速 IP 和发售日热销叠加，是今天最强商业化观察样本；重点看首周在线峰值与评价稳定性。</p><div class="reason"><b>潜力分 48</b>
+      <p>关注规模 15 · 在线或榜单 18 · 时效 15</p>
       </div>
-      <div class="quick-stats">
-        <span>当天候选 20 款</span><span>数据更新 2026-12-14 18:04 CST</span>
-      </div>
-    </header>
-    
-    <section class="section-band" id="">
-      <div class="section-head">
-        <h2>新公布/临近上架商店页</h2>
-        <p></p>
-      </div>
-      <div class="grid">
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/4078200/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>R-Type Dimensions III</strong>
-          <small>R-Type Dimensions III</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078200/header.jpg" alt="R-Type Dimensions III cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>R-Type Dimensions III</h3>
-            <p>R-Type Dimensions III</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>Tozai Games, Inc.</span></div>
-          </div>
-          <div class="score level-low"><b>28</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>横版射击</span><span>街机</span><span>复古</span><span>动作</span><span>科幻</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>今日 SteamDB Upcoming 18 May 可见的临近上架项；未进入 SteamDB most wishlisted/wishlist activity 公开头部。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>多人/合作传播性好</span><span>新商店页处于愿望单积累期</span><span>曾位于分类头部</span></div>
-    </div>
-        <p class="summary">推荐理由：多人/合作传播性好；新商店页处于愿望单积累期；曾位于分类头部。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4078200/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4078200" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/2397510/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>Dwarf Eats Mountain</strong>
-          <small>Dwarf Eats Mountain</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2397510/header.jpg" alt="Dwarf Eats Mountain cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Dwarf Eats Mountain</h3>
-            <p>Dwarf Eats Mountain</p>
-            <div class="title-meta"><span>上线 2026-05-18</span></div>
-          </div>
-          <div class="score level-low"><b>25</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>独立</span><span>动作</span><span>平台</span><span>物理</span><span>冒险</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>今日 SteamDB Upcoming 18 May 可见；未见 SteamDB follower/wishlist 公开排名。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>新商店页处于愿望单积累期</span><span>曾位于分类头部</span></div>
-    </div>
-        <p class="summary">推荐理由：新商店页处于愿望单积累期；曾位于分类头部。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/2397510/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/2397510" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/4165620/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>Corsairs</strong>
-          <small>Corsairs</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165620/header.jpg" alt="Corsairs cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Corsairs</h3>
-            <p>Corsairs</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>Microids Studio Paris</span><span>Microids</span></div>
-          </div>
-          <div class="score level-low"><b>22</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>海盗</span><span>模拟</span><span>冒险</span><span>交易</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>今日 SteamDB Upcoming 18 May 可见；发行商品牌可见但榜单排名未公开。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>新商店页处于愿望单积累期</span></div>
-    </div>
-        <p class="summary">推荐理由：新商店页处于愿望单积累期。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4165620/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4165620" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/3751260/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>The Blood of Dawnwalker</strong>
-          <small>The Blood of Dawnwalker</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg" alt="The Blood of Dawnwalker cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>The Blood of Dawnwalker</h3>
-            <p>The Blood of Dawnwalker</p>
-            <div class="title-meta"><span>上线 2026-09-02</span><span>Rebel Wolves</span><span>Bandai Namco Entertainment</span></div>
-          </div>
-          <div class="score level-low"><b>38</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>角色扮演</span><span>动作</span><span>黑暗奇幻</span><span>开放世界</span><span>单人</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>热销榜 · Steam</b><em>#2</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：今日 Steam top sellers 搜索页靠前，商店页更新时间近期；不是 5 月 18 日首次发现。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>强 IP 或知名发行方</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>曾位于分类头部</span></div>
-    </div>
-        <p class="summary">推荐理由：强 IP 或知名发行方；新商店页处于愿望单积累期；多日连续进入监测池；曾位于分类头部。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3751260/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3751260" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/2001760/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>Beast of Reincarnation</strong>
-          <small>Beast of Reincarnation</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/header.jpg" alt="Beast of Reincarnation cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Beast of Reincarnation</h3>
-            <p>Beast of Reincarnation</p>
-            <div class="title-meta"><span>上线 2026-08-03</span><span>Game Freak</span><span>Fictions</span></div>
-          </div>
-          <div class="score level-low"><b>14</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>动作</span><span>冒险</span><span>魂类</span><span>女性主角</span><span>第三人称</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>热销榜 · Steam</b><em>#6</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam top sellers 搜索页靠前；连续跟踪/近期曝光项，不伪装为今日首次公布。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：新商店页处于愿望单积累期；多日连续进入监测池；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/2001760/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/2001760" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article></div>
-    </section>
-    <section class="section-band" id="">
-      <div class="section-head">
-        <h2>今日新上线 Demo</h2>
-        <p></p>
-      </div>
-      <div class="grid">
-    <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/app/4655450/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Demo</b>
-          <strong>One Last Hand Demo</strong>
-          <small>One Last Hand Demo</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4655450/header.jpg" alt="One Last Hand Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>One Last Hand Demo</h3>
-            <p>One Last Hand Demo</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>Quicky Games</span></div>
-          </div>
-          <div class="score level-low"><b>11</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>卡牌</span><span>独立</span><span>黑暗奇幻</span><span>回合制</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4655450"><b>在线</b><em>0</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam 新 Demo；已核对 SteamDB app 页面、trending followers、wishlist/followers 公开榜单，未见可公开 follower 或愿望单排名。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>曾位于分类头部</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；曾位于分类头部；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4655450/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4655450" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/app/4714740/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Demo</b>
-          <strong>The Edge of Water Demo</strong>
-          <small>The Edge of Water Demo</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4714740/header.jpg" alt="The Edge of Water Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>The Edge of Water Demo</h3>
-            <p>The Edge of Water Demo</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>Waves and Bears</span></div>
-          </div>
-          <div class="score level-low"><b>15</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>冒险</span><span>探索</span><span>叙事</span><span>独立</span><span>休闲</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4714740"><b>在线</b><em>0</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam 新 Demo；SteamDB app 页面与公开 follower/wishlist 榜单未给出可引用排名。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>题材有内容传播点</span><span>Demo 可验证试玩转化</span><span>曾位于分类头部</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；题材有内容传播点；Demo 可验证试玩转化；曾位于分类头部；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4714740/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4714740" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/app/4553790/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Demo</b>
-          <strong>Scallywags Demo</strong>
-          <small>Scallywags Demo</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4553790/header.jpg" alt="Scallywags Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Scallywags Demo</h3>
-            <p>Scallywags Demo</p>
-            <div class="title-meta"><span>上线 2026-05-18</span></div>
-          </div>
-          <div class="score level-low"><b>11</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>动作</span><span>冒险</span><span>海盗</span><span>合作</span><span>独立</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4553790"><b>在线</b><em>0</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam 新 Demo；未进入 SteamDB trending followers 或 most-wishlisted 可见区间。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>多人/合作传播性好</span><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：多人/合作传播性好；低门槛试玩或轻量入口；Demo 可验证试玩转化；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4553790/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4553790" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/app/4656230/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Demo</b>
-          <strong>Dread Admiral Demo</strong>
-          <small>Dread Admiral Demo</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656230/header.jpg" alt="Dread Admiral Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Dread Admiral Demo</h3>
-            <p>Dread Admiral Demo</p>
-            <div class="title-meta"><span>上线 2026-05-18</span></div>
-          </div>
-          <div class="score level-low"><b>8</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>策略</span><span>海战</span><span>模拟</span><span>独立</span><span>回合制</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4656230"><b>在线</b><em>0</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam 新 Demo；已查 SteamDB app 与公开 follower/wishlist 榜单，无可公开排名。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4656230/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4656230" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#237f87">
-      <a class="cover" href="https://store.steampowered.com/app/4682750/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Demo</b>
-          <strong>The Birdsong Tree Demo</strong>
-          <small>The Birdsong Tree Demo</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4682750/header.jpg" alt="The Birdsong Tree Demo cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>The Birdsong Tree Demo</h3>
-            <p>The Birdsong Tree Demo</p>
-            <div class="title-meta"><span>上线 2026-05-18</span></div>
-          </div>
-          <div class="score level-low"><b>8</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>休闲</span><span>解谜</span><span>自然</span><span>独立</span><span>放松</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="" data-current-players data-appid="4682750"><b>在线</b><em>0</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam 新 Demo；SteamDB app 页面、trending followers、wishlist/followers 榜单未见可公开数据。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>Demo 可验证试玩转化</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；Demo 可验证试玩转化；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4682750/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4682750" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article></div>
-    </section>
-    <section class="section-band" id="">
-      <div class="section-head">
-        <h2>新发布游戏</h2>
-        <p></p>
-      </div>
-      <div class="grid">
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/2483190/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>极限竞速：地平线 6</strong>
-          <small>Forza Horizon 6</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/header.jpg" alt="Forza Horizon 6 cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>极限竞速：地平线 6</h3>
-            <p>Forza Horizon 6</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>Playground Games</span><span>Xbox Game Studios</span></div>
-          </div>
-          <div class="score level-medium"><b>54</b><span>Medium</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>竞速</span><span>开放世界</span><span>驾驶</span><span>多人</span><span>模拟</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>231,469</em></span><span class="metric-rank"><b>愿望单榜 · SteamDB</b><em>#2</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#6</em></span><span class="metric-rank"><b>热销榜 · Steam</b><em>#3</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：昨日已跟踪愿望单第 2；今日 Steam 商店显示 5 月 18 日发售并进入全球热销前列，已有大量评价。</em></span></div></div>
-        
-    <div class="price-overview price-unavailable" data-price-overview data-appid="2483190">
-      <span class="price-label">国区售价</span>
+      <dl><div><dt>关注人数</dt><dd>231,469</dd></div><div><dt>愿望单排名</dt><dd>2</dd></div><div><dt>愿望单活跃</dt><dd>6</dd></div><div><dt>热销排名</dt><dd>3</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>Playground Games</dd></div><div><dt>发行商</dt><dd>Xbox Game Studios</dd></div><div><dt>首次收录</dt><dd>2026-05-05</dd></div></dl>
       
-      <strong>价格未公开</strong>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/2483190/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/2483190">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="2483190" aria-label="收藏 极限竞速：地平线 6" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-1"><div class="detail">
+      <span class="art"><span>SU</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>Subnautica 2</h2>
+      <p>海洋生存 IP 继续占据愿望单头部，是中长期爆款基准；今天关注点是活动排名是否继续维持。</p><div class="reason"><b>潜力分 35</b>
+      <p>关注规模 15 · 在线或榜单 20</p>
+      </div>
+      <dl><div><dt>关注人数</dt><dd>246,806</dd></div><div><dt>愿望单排名</dt><dd>1</dd></div><div><dt>愿望单活跃</dt><dd>10</dd></div><div><dt>发售日期</dt><dd>2026</dd></div><div><dt>开发商</dt><dd>Unknown Worlds Entertainment</dd></div><div><dt>发行商</dt><dd>KRAFTON, Inc.</dd></div><div><dt>首次收录</dt><dd>2026-05-09</dd></div></dl>
       
-    </div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>关注基数高</span><span>愿望单榜单排名靠前</span><span>多人/合作传播性好</span><span>已发布，可观察真实在线</span><span>多日连续进入监测池</span></div>
-    </div>
-        <p class="summary">推荐理由：关注基数高；愿望单榜单排名靠前；多人/合作传播性好；已发布，可观察真实在线；多日连续进入监测池。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/2483190/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/2483190" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/1962700/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/1962700">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="1962700" aria-label="收藏 Subnautica 2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-2"><div class="detail">
+      <span class="art"><span>MO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1816640/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1816640/header.jpg"></span><div class="detailbody"><small>已发售 · 2026-05-18 快照</small>
+      <h2>Modern Naval Warfare</h2>
+      <p>硬核潜艇模拟拥有明确军事模拟受众，长尾销售可能比首日峰值更重要；若稳定性过关，社区深度会形成护城河。</p><div class="reason"><b>潜力分 22</b>
+      <p>在线或榜单 7 · 时效 15</p>
       </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/1816640/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>Modern Naval Warfare</strong>
-          <small>Modern Naval Warfare</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1816640/header.jpg" alt="Modern Naval Warfare cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Modern Naval Warfare</h3>
-            <p>Modern Naval Warfare</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>Wave Ops Inc.</span><span>Matrix Games</span></div>
-          </div>
-          <div class="score level-low"><b>40</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>军事</span><span>海战</span><span>策略</span><span>硬核</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>43,000+</em></span><span class="metric-rank"><b>愿望单榜 · SteamDB</b><em>#139</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#128</em></span><span class=""><b>榜单/热度信号</b><em>今日 SteamDB Upcoming/Previous releases 18 May；SteamDB most-wishlisted 公开页可见 43k+ followers 和约 #139 愿望单段位。</em></span></div></div>
-        
-    <div class="price-overview price-unavailable" data-price-overview data-appid="1816640">
-      <span class="price-label">国区售价</span>
+      <dl><div><dt>愿望单排名</dt><dd>139</dd></div><div><dt>愿望单活跃</dt><dd>128</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>Wave Ops Inc.</dd></div><div><dt>发行商</dt><dd>Matrix Games</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
       
-      <strong>价格未公开</strong>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/1816640/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/1816640">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="1816640" aria-label="收藏 Modern Naval Warfare" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-3"><div class="detail">
+      <span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3907380/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3907380/header.jpg"></span><div class="detailbody"><small>已发售 · 2026-05-18 快照</small>
+      <h2>The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~</h2>
+      <p>IP 向视觉小说/恋爱题材受众集中，付费榜单位置提示粉丝购买意愿较强，适合观察日区和全球转化。</p><div class="reason"><b>潜力分 20</b>
+      <p>在线或榜单 15 · 时效 5</p>
+      </div>
+      <dl><div><dt>热销排名</dt><dd>7</dd></div><div><dt>发售日期</dt><dd>2026-07-29</dd></div><div><dt>开发商</dt><dd>Konami Digital Entertainment</dd></div><div><dt>发行商</dt><dd>Konami Digital Entertainment</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
       
-    </div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>关注基数高</span><span>已发布，可观察真实在线</span><span>曾位于分类头部</span></div>
-    </div>
-        <p class="summary">推荐理由：关注基数高；已发布，可观察真实在线；曾位于分类头部。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/1816640/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/1816640" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3907380/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3907380">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3907380" aria-label="收藏 The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-4"><div class="detail">
+      <span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751260/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>The Blood of Dawnwalker</h2>
+      <p>黑暗奇幻 RPG 在付费榜单和媒体关注中持续靠前，今天作为连续热度跟踪项保留，重点看预购转化是否延续。</p><div class="reason"><b>潜力分 18</b>
+      <p>在线或榜单 18</p>
       </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/3693650/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>Thrifty Business</strong>
-          <small>Thrifty Business</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3693650/header.jpg" alt="Thrifty Business cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Thrifty Business</h3>
-            <p>Thrifty Business</p>
-            <div class="title-meta"><span>上线 2026-05-18</span><span>The Dusty Pixel</span></div>
-          </div>
-          <div class="score level-low"><b>22</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>经营</span><span>休闲</span><span>独立</span><span>经济</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>榜单/热度信号</b><em>今日 SteamDB Upcoming 18 May；未进入 SteamDB 公开愿望单/关注榜头部。</em></span></div></div>
-        
-    <div class="price-overview price-unavailable" data-price-overview data-appid="3693650">
-      <span class="price-label">国区售价</span>
+      <dl><div><dt>热销排名</dt><dd>2</dd></div><div><dt>发售日期</dt><dd>2026-09-02</dd></div><div><dt>开发商</dt><dd>Rebel Wolves</dd></div><div><dt>发行商</dt><dd>Bandai Namco Entertainment</dd></div><div><dt>首次收录</dt><dd>2026-05-01</dd></div></dl>
       
-      <strong>价格未公开</strong>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3751260/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3751260">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3751260" aria-label="收藏 The Blood of Dawnwalker" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-5"><div class="detail">
+      <span class="art"><span>BE</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>Beast of Reincarnation</h2>
+      <p>Game Freak 新作带来开发者反差和动作冒险话题性，适合继续跟踪愿望单外溢与预购热度。</p><div class="reason"><b>潜力分 15</b>
+      <p>在线或榜单 15</p>
+      </div>
+      <dl><div><dt>热销排名</dt><dd>6</dd></div><div><dt>发售日期</dt><dd>2026-08-03</dd></div><div><dt>开发商</dt><dd>Game Freak</dd></div><div><dt>发行商</dt><dd>Fictions</dd></div><div><dt>首次收录</dt><dd>2026-05-01</dd></div></dl>
       
-    </div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>已发布，可观察真实在线</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；已发布，可观察真实在线。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3693650/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3693650" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/3907380/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~</strong>
-          <small>The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3907380/header.jpg" alt="The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~ cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~</h3>
-            <p>The Prince of Tennis Doki Doki Survival ~eternal passion! Tie break game~</p>
-            <div class="title-meta"><span>上线 2026-07-29</span><span>Konami Digital Entertainment</span></div>
-          </div>
-          <div class="score level-low"><b>10</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>视觉小说</span><span>体育</span><span>动漫</span><span>剧情</span><span>女性主角</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>热销榜 · Steam</b><em>#7</em></span><span class=""><b>榜单/热度信号</b><em>今日 Steam top sellers 搜索页靠前，属于预售/连续曝光项；不是当天发售，作为榜单热度补位跟踪。</em></span></div></div>
-        
-    <div class="price-overview price-unavailable" data-price-overview data-appid="3907380">
-      <span class="price-label">国区售价</span>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/2001760/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/2001760">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="2001760" aria-label="收藏 Beast of Reincarnation" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-6"><div class="detail">
+      <span class="art"><span>DE</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3181970/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3181970/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>Dead as Disco</h2>
+      <p>节奏动作和强舞台视觉适合短视频传播，若 Demo/试玩反馈稳定，有机会成为独立动作圈层热点。</p><div class="reason"><b>潜力分 13</b>
+      <p>在线或榜单 13</p>
+      <small>独立评分 17 · 开发商自发行</small></div>
+      <dl><div><dt>愿望单活跃</dt><dd>16</dd></div><div><dt>发售日期</dt><dd>2026</dd></div><div><dt>开发商</dt><dd>Brainwash Gang</dd></div><div><dt>发行商</dt><dd>Brainwash Gang</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
       
-      <strong>价格未公开</strong>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3181970/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3181970">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3181970" aria-label="收藏 Dead as Disco" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-7"><div class="detail">
+      <span class="art"><span>EV</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3526710/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3526710/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>Everything is Crab: The Animal Evolution Roguelite</h2>
+      <p>动物进化 Roguelite 的标题传播力强，活动排名连续出现，说明愿望单仍在缓慢累积。</p><div class="reason"><b>潜力分 11</b>
+      <p>在线或榜单 11</p>
+      <small>独立评分 11 · 日报独立游戏提名</small></div>
+      <dl><div><dt>愿望单活跃</dt><dd>31</dd></div><div><dt>发售日期</dt><dd>2026</dd></div><div><dt>首次收录</dt><dd>2026-05-09</dd></div></dl>
       
-    </div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>题材有内容传播点</span><span>已发布，可观察真实在线</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：题材有内容传播点；已发布，可观察真实在线；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3907380/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3907380" target="_blank" rel="noreferrer">联系</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-card" style="--accent:#6b7c2f">
-      <a class="cover" href="https://store.steampowered.com/app/4119360/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>Released</b>
-          <strong>It Reaches</strong>
-          <small>It Reaches</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4119360/header.jpg" alt="It Reaches cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>It Reaches</h3>
-            <p>It Reaches</p>
-            <div class="title-meta"><span>上线 2026-05-17</span></div>
-          </div>
-          <div class="score level-low"><b>17</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>恐怖</span><span>动作</span><span>第一人称</span><span>射击</span><span>生存</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>愿望单榜 · SteamDB</b><em>已发售</em></span><span class=""><b>榜单/热度信号</b><em>补位连续跟踪项：Steam Released_DESC/Top Sellers 搜索页仍可见，5 月 17 日发售且早期评价为 Positive。</em></span></div></div>
-        
-    <div class="price-overview price-unavailable" data-price-overview data-appid="4119360">
-      <span class="price-label">国区售价</span>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3526710/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3526710">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3526710" aria-label="收藏 Everything is Crab: The Animal Evolution Roguelite" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-8"><div class="detail">
+      <span class="art"><span>MO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3549240/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3549240/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>MOTORSLICE</h2>
+      <p>高速动作平台与工业科幻美术辨识度高，若试玩手感被验证，能在硬核动作玩家中继续扩散。</p><div class="reason"><b>潜力分 11</b>
+      <p>在线或榜单 11</p>
+      <small>独立评分 15 · 开发商自发行</small></div>
+      <dl><div><dt>愿望单活跃</dt><dd>35</dd></div><div><dt>发售日期</dt><dd>2026</dd></div><div><dt>开发商</dt><dd>Regular Studio</dd></div><div><dt>发行商</dt><dd>Regular Studio</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
       
-      <strong>价格未公开</strong>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3549240/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3549240">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3549240" aria-label="收藏 MOTORSLICE" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-9"><div class="detail">
+      <span class="art"><span>I </span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3426150/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3426150/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>I Have No Change</h2>
+      <p>收银/找零主题具备低成本直播梗和压力模拟卖点，连续活动信号说明题材仍在吸引新愿望单。</p><div class="reason"><b>潜力分 10</b>
+      <p>在线或榜单 10</p>
+      <small>独立评分 14 · 开发商自发行</small></div>
+      <dl><div><dt>愿望单活跃</dt><dd>44</dd></div><div><dt>发售日期</dt><dd>2026</dd></div><div><dt>开发商</dt><dd>Pixoala</dd></div><div><dt>发行商</dt><dd>Pixoala</dd></div><div><dt>首次收录</dt><dd>2026-05-12</dd></div></dl>
       
-    </div>
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>已发布，可观察真实在线</span></div>
-    </div>
-        <p class="summary">推荐理由：已发布，可观察真实在线。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/4119360/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/4119360" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3426150/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3426150">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3426150" aria-label="收藏 I Have No Change" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-10"><div class="detail">
+      <span class="art"><span>DW</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2397510/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2397510/header.jpg"></span><div class="detailbody"><small>已发售 · 2026-05-18 快照</small>
+      <h2>Dwarf Eats Mountain</h2>
+      <p>标题和玩法卖点具备强记忆点，适合短视频展示物理破坏或吞噬循环；需要后续观察商店素材和首批评价。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-    </article></div>
-    </section>
-    <section class="section-band" id="">
-      <div class="section-head">
-        <h2>SteamDB/榜单热度信号</h2>
-        <p></p>
+      <dl><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/2397510/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/2397510">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="2397510" aria-label="收藏 Dwarf Eats Mountain" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-11"><div class="detail">
+      <span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3693650/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3693650/header.jpg"></span><div class="detailbody"><small>已发售 · 2026-05-18 快照</small>
+      <h2>Thrifty Business</h2>
+      <p>小店经营题材容易形成直播经营循环，如果物品翻新、定价和顾客反馈做得直观，有机会吃到模拟经营长尾。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-      <div class="grid">
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/1962700/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>Subnautica 2</strong>
-          <small>Subnautica 2</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg" alt="Subnautica 2 cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Subnautica 2</h3>
-            <p>Subnautica 2</p>
-            <div class="title-meta"><span>上线 2026</span><span>Unknown Worlds Entertainment</span><span>KRAFTON, Inc.</span></div>
-          </div>
-          <div class="score level-medium"><b>56</b><span>Medium</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>生存</span><span>开放世界</span><span>海洋</span><span>合作</span><span>冒险</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class=""><b>关注</b><em>246,806</em></span><span class="metric-rank"><b>愿望单榜 · SteamDB</b><em>#1</em></span><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#10</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：SteamDB most wishlisted 第 1，wishlist activity 仍在前列；不是今日新增。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>关注基数高</span><span>愿望单榜单排名靠前</span><span>多人/合作传播性好</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span></div>
-    </div>
-        <p class="summary">推荐理由：关注基数高；愿望单榜单排名靠前；多人/合作传播性好；新商店页处于愿望单积累期；多日连续进入监测池。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/1962700/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/1962700" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <dl><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>The Dusty Pixel</dd></div><div><dt>发行商</dt><dd>The Dusty Pixel</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/3693650/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/3693650">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="3693650" aria-label="收藏 Thrifty Business" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-12"><div class="detail">
+      <span class="art"><span>R-</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078200/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078200/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>R-Type Dimensions III</h2>
+      <p>经典横版射击 IP 的新合集/续作入口明确，复古街机受众清晰；当前公开榜单热度有限，适合作为当天新上架观察项。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/3181970/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>Dead as Disco</strong>
-          <small>Dead as Disco</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3181970/header.jpg" alt="Dead as Disco cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Dead as Disco</h3>
-            <p>Dead as Disco</p>
-            <div class="title-meta"><span>上线 2026</span><span>Brainwash Gang</span></div>
-          </div>
-          <div class="score level-low"><b>11</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>动作</span><span>节奏</span><span>格斗</span><span>独立</span><span>音乐</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#16</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：SteamDB wishlist activity 公开页今日仍靠前；前几日报告已跟踪。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>新商店页处于愿望单积累期</span><span>曾位于分类头部</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；新商店页处于愿望单积累期；曾位于分类头部；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3181970/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3181970" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <dl><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>Tozai Games, Inc.</dd></div><div><dt>发行商</dt><dd>Tozai Games, Inc.</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4078200/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4078200">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4078200" aria-label="收藏 R-Type Dimensions III" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-13"><div class="detail">
+      <span class="art"><span>IT</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4119360/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4119360/header.jpg"></span><div class="detailbody"><small>已发售 · 2026-05-18 快照</small>
+      <h2>It Reaches</h2>
+      <p>低价独立恐怖射击有首周口碑扩散空间，今天作为发售后第二日热度补位，需看评测数量能否继续上升。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/3526710/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>Everything is Crab: The Animal Evolution Roguelite</strong>
-          <small>Everything is Crab: The Animal Evolution Roguelite</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3526710/header.jpg" alt="Everything is Crab: The Animal Evolution Roguelite cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>Everything is Crab: The Animal Evolution Roguelite</h3>
-            <p>Everything is Crab: The Animal Evolution Roguelite</p>
-            <div class="title-meta"><span>上线 2026</span></div>
-          </div>
-          <div class="score level-low"><b>24</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>Roguelite</span><span>动作</span><span>独立</span><span>进化</span><span>俯视角</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#31</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：SteamDB wishlist activity 今日仍有可见活动排名；不是今日首次发现。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>题材有内容传播点</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>生命周期阶段发生变化</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：题材有内容传播点；新商店页处于愿望单积累期；多日连续进入监测池；生命周期阶段发生变化；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3526710/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3526710" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <dl><div><dt>发售日期</dt><dd>2026-05-17</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4119360/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4119360">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4119360" aria-label="收藏 It Reaches" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-14"><div class="detail">
+      <span class="art"><span>CO</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165620/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4165620/header.jpg"></span><div class="detailbody"><small>商店页 · 2026-05-18 快照</small>
+      <h2>Corsairs</h2>
+      <p>海盗贸易/海战题材有中度策略玩家基本盘，若开局经济循环和舰队成长扎实，可能吸引模拟经营玩家补票。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/3549240/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>MOTORSLICE</strong>
-          <small>MOTORSLICE</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3549240/header.jpg" alt="MOTORSLICE cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>MOTORSLICE</h3>
-            <p>MOTORSLICE</p>
-            <div class="title-meta"><span>上线 2026</span><span>Regular Studio</span></div>
-          </div>
-          <div class="score level-low"><b>8</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>动作</span><span>平台</span><span>跑酷</span><span>独立</span><span>科幻</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#35</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：SteamDB wishlist activity 今日继续可见；前期已多日入选独立候选。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>新商店页处于愿望单积累期</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；新商店页处于愿望单积累期；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3549240/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3549240" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <dl><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>Microids Studio Paris</dd></div><div><dt>发行商</dt><dd>Microids</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4165620/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4165620">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4165620" aria-label="收藏 Corsairs" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-15"><div class="detail">
+      <span class="art"><span>SC</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4553790/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4553790/header.jpg"></span><div class="detailbody"><small>试玩 Demo · 2026-05-18 快照</small>
+      <h2>Scallywags Demo</h2>
+      <p>海盗轻动作题材有协作传播潜力，Demo 适合验证手感和关卡密度；当前缺少公开热度支撑。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-    </article>
-    <article class="game-card" style="--accent:#d75b39">
-      <a class="cover" href="https://store.steampowered.com/app/3426150/" target="_blank" rel="noreferrer">
-        <span class="cover-copy">
-          <b>New Store</b>
-          <strong>I Have No Change</strong>
-          <small>I Have No Change</small>
-        </span>
-        <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3426150/header.jpg" alt="I Have No Change cover" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.remove();}">
-      </a>
-      <div class="card-body">
-        <div class="title-row">
-          <div>
-            <h3>I Have No Change</h3>
-            <p>I Have No Change</p>
-            <div class="title-meta"><span>上线 2026</span><span>Pixoala</span></div>
-          </div>
-          <div class="score level-low"><b>21</b><span>Low</span></div>
-        </div>
-        <div class="chip-block chip-block-tags"><div class="tags"><span>模拟</span><span>管理</span><span>独立</span><span>休闲</span><span>第一人称</span></div></div>
-        <div class="chip-block chip-block-metrics"><div class="metrics"><span class="metric-rank"><b>活跃榜 · SteamDB</b><em>#44</em></span><span class=""><b>榜单/热度信号</b><em>连续跟踪项：SteamDB wishlist activity 今日仍在可见区间；不是今日新增。</em></span></div></div>
-        
-        
-    <div class="chip-block chip-block-reasons">
-      <div class="reasons"><span>低门槛试玩或轻量入口</span><span>新商店页处于愿望单积累期</span><span>多日连续进入监测池</span><span>曾位于分类头部</span><span>公开热度数据较少，需人工复核</span></div>
-    </div>
-        <p class="summary">推荐理由：低门槛试玩或轻量入口；新商店页处于愿望单积累期；多日连续进入监测池；曾位于分类头部；公开热度数据较少，需人工复核。</p>
-        <div class="actions">
-          <a href="https://store.steampowered.com/app/3426150/" target="_blank" rel="noreferrer">Steam</a>
-          <a href="https://steamcommunity.com/app/3426150" target="_blank" rel="noreferrer">联系</a>
-        </div>
+      <dl><div><dt>在线快照</dt><dd>0</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4553790/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4553790">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4553790" aria-label="收藏 Scallywags Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-16"><div class="detail">
+      <span class="art"><span>ON</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4655450/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4655450/header.jpg"></span><div class="detailbody"><small>试玩 Demo · 2026-05-18 快照</small>
+      <h2>One Last Hand Demo</h2>
+      <p>卡牌策略 Demo 门槛低，若美术和构筑节奏足够明确，适合在新品节/直播试玩中测试转化。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
       </div>
-    </article></div>
-    </section>
-  </main>
-  <script>
-    document.addEventListener("click", (event) => {
-      const button = event.target.closest(".rank-row");
-      if (!button) return;
-
-      const list = button.closest(".rank-list");
-      const previewId = button.getAttribute("aria-controls");
-      const preview = previewId ? document.getElementById(previewId) : null;
-      if (!list || !preview) return;
-
-      const willOpen = button.getAttribute("aria-expanded") !== "true";
-      for (const openButton of list.querySelectorAll('.rank-row[aria-expanded="true"]')) {
-        if (openButton === button) continue;
-        openButton.setAttribute("aria-expanded", "false");
-        const openPreviewId = openButton.getAttribute("aria-controls");
-        const openPreview = openPreviewId ? document.getElementById(openPreviewId) : null;
-        if (openPreview) openPreview.hidden = true;
-      }
-
-      button.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      preview.hidden = !willOpen;
-    });
-
-    const formatLiveNumber = (value) => new Intl.NumberFormat("en-US").format(value);
-    const livePlayerNodes = [...document.querySelectorAll("[data-current-players][data-appid]")];
-    const liveAppids = [...new Set(livePlayerNodes.map((node) => node.dataset.appid).filter(Boolean))];
-    const liveReviewNodes = [...document.querySelectorAll("[data-review-count][data-appid]")];
-    const liveReviewAppids = [...new Set(liveReviewNodes.map((node) => node.dataset.appid).filter(Boolean))];
-    const livePriceNodes = [...document.querySelectorAll("[data-price-overview][data-appid]")];
-    const livePriceAppids = [...new Set(livePriceNodes.map((node) => node.dataset.appid).filter(Boolean))];
-
-    function setLivePlayers(appid, playerCount) {
-      for (const node of livePlayerNodes.filter((item) => item.dataset.appid === appid)) {
-        const value = node.querySelector("em");
-        if (value) value.textContent = formatLiveNumber(playerCount);
-        node.title = "页面打开时实时刷新";
-        node.dataset.live = "true";
-      }
-    }
-
-    function setLiveReviews(appid, reviewCount) {
-      for (const node of liveReviewNodes.filter((item) => item.dataset.appid === appid)) {
-        const value = node.querySelector("em");
-        if (value) value.textContent = formatLiveNumber(reviewCount);
-        node.title = "页面打开时实时刷新";
-        node.dataset.live = "true";
-      }
-    }
-
-    function formatSteamAmount(value, currency = "CNY") {
-      if (value === null || value === undefined || value === "") return "";
-
-      const number = Number(value);
-      if (!Number.isFinite(number)) return "";
-
-      try {
-        return new Intl.NumberFormat("zh-CN", {
-          style: "currency",
-          currency,
-          currencyDisplay: "narrowSymbol"
-        }).format(number / 100);
-      } catch {
-        return `${currency} ${(number / 100).toFixed(2)}`;
-      }
-    }
-
-    function appendPricePart(node, tagName, className, text) {
-      if (!text) return;
-      const element = document.createElement(tagName);
-      if (className) element.className = className;
-      element.textContent = text;
-      node.append(element);
-    }
-
-    function setLivePrices(appid, price) {
-      for (const node of livePriceNodes.filter((item) => item.dataset.appid === appid)) {
-        const discount = Number(price.discount_percent ?? 0);
-        const hasFinalPrice = price.final !== null && price.final !== undefined && Number.isFinite(Number(price.final));
-        const isFree = price.is_free || (hasFinalPrice && Number(price.final) === 0);
-        const finalText = isFree ? "免费开玩" : price.final_formatted || formatSteamAmount(price.final, price.currency || "CNY");
-        const initialText = discount > 0 ? price.initial_formatted || formatSteamAmount(price.initial, price.currency || "CNY") : "";
-
-        if (!finalText) continue;
-
-        node.replaceChildren();
-        node.classList.toggle("price-discounted", discount > 0);
-        node.classList.toggle("price-standard", !isFree && discount <= 0);
-        node.classList.toggle("price-free", isFree);
-        node.classList.remove("price-unavailable");
-        appendPricePart(node, "span", "price-label", discount > 0 ? "国区折扣" : "国区售价");
-        if (discount > 0) appendPricePart(node, "span", "price-discount", `-${discount}%`);
-        appendPricePart(node, "strong", "", finalText);
-        appendPricePart(node, "del", "", initialText);
-        node.title = "页面打开时实时刷新";
-        node.dataset.live = "true";
-      }
-    }
-
-    async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const response = await fetch(url, { cache: "no-store", signal: controller.signal });
-        if (!response.ok) return null;
-        return await response.json();
-      } catch {
-        return null;
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-
-    async function fetchLivePlayers(appid) {
-      const steamUrl = `https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=${encodeURIComponent(appid)}`;
-      const urls = [
-        steamUrl,
-        `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(steamUrl)}`
-      ];
-
-      for (const url of urls) {
-        const data = await fetchJsonWithTimeout(url);
-        if (data?.response?.result === 1 && Number.isFinite(Number(data.response.player_count))) {
-          return Number(data.response.player_count);
-        }
-      }
-
-      return null;
-    }
-
-    async function fetchLiveReviews(appid) {
-      const steamUrl = `https://store.steampowered.com/appreviews/${encodeURIComponent(appid)}?json=1&filter=summary&language=all&purchase_type=all&num_per_page=0`;
-      const urls = [
-        steamUrl,
-        `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(steamUrl)}`
-      ];
-
-      for (const url of urls) {
-        const data = await fetchJsonWithTimeout(url);
-        const reviewCount = Number(data?.query_summary?.total_reviews);
-        if (data?.success === 1 && Number.isFinite(reviewCount)) {
-          return reviewCount;
-        }
-      }
-
-      return null;
-    }
-
-    function parseLivePrice(data, appid) {
-      const details = data?.[appid]?.data;
-      const price = details?.price_overview;
-
-      if (price) {
-        return {
-          currency: price.currency || "CNY",
-          initial: Number.isFinite(Number(price.initial)) ? Number(price.initial) : null,
-          final: Number.isFinite(Number(price.final)) ? Number(price.final) : null,
-          discount_percent: Number.isFinite(Number(price.discount_percent)) ? Number(price.discount_percent) : 0,
-          initial_formatted: price.initial_formatted || "",
-          final_formatted: price.final_formatted || "",
-          is_free: Number(price.final) === 0
-        };
-      }
-
-      if (details?.is_free) {
-        return {
-          currency: "CNY",
-          initial: 0,
-          final: 0,
-          discount_percent: 0,
-          initial_formatted: "",
-          final_formatted: "免费开玩",
-          is_free: true
-        };
-      }
-
-      return null;
-    }
-
-    async function fetchLivePrice(appid) {
-      const steamUrl = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(appid)}&filters=price_overview&cc=cn&l=schinese`;
-      const urls = [
-        steamUrl,
-        `https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(steamUrl)}`
-      ];
-
-      for (const url of urls) {
-        const data = await fetchJsonWithTimeout(url);
-        const price = parseLivePrice(data, appid);
-        if (price) return price;
-      }
-
-      return null;
-    }
-
-    async function refreshLiveValues(appids, fetcher, setter) {
-      const concurrency = 4;
-      for (let index = 0; index < appids.length; index += concurrency) {
-        const batch = appids.slice(index, index + concurrency);
-        await Promise.all(batch.map(async (appid) => {
-          const value = await fetcher(appid);
-          if (value !== null) setter(appid, value);
-        }));
-      }
-    }
-
-    if (liveAppids.length > 0) {
-      refreshLiveValues(liveAppids, fetchLivePlayers, setLivePlayers);
-    }
-    if (liveReviewAppids.length > 0) {
-      refreshLiveValues(liveReviewAppids, fetchLiveReviews, setLiveReviews);
-    }
-    if (livePriceAppids.length > 0) {
-      refreshLiveValues(livePriceAppids, fetchLivePrice, setLivePrices);
-    }
-  </script>
-</body>
-</html>
+      <dl><div><dt>在线快照</dt><dd>0</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>Quicky Games</dd></div><div><dt>发行商</dt><dd>Quicky Games</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4655450/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4655450">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4655450" aria-label="收藏 One Last Hand Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-17"><div class="detail">
+      <span class="art"><span>DR</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656230/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4656230/header.jpg"></span><div class="detailbody"><small>试玩 Demo · 2026-05-18 快照</small>
+      <h2>Dread Admiral Demo</h2>
+      <p>海战策略 Demo 与今日 Corsairs/Modern Naval Warfare 题材同频，适合观察硬核海战玩家是否迁移试玩。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
+      </div>
+      <dl><div><dt>在线快照</dt><dd>0</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4656230/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4656230">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4656230" aria-label="收藏 Dread Admiral Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-18"><div class="detail">
+      <span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4682750/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4682750/header.jpg"></span><div class="detailbody"><small>试玩 Demo · 2026-05-18 快照</small>
+      <h2>The Birdsong Tree Demo</h2>
+      <p>自然系休闲解谜具备治愈向传播空间，但爆款潜质取决于音画完成度和短试玩是否有明确钩子。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
+      </div>
+      <dl><div><dt>在线快照</dt><dd>0</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4682750/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4682750">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4682750" aria-label="收藏 The Birdsong Tree Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template><template id="item-19"><div class="detail">
+      <span class="art"><span>TH</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4714740/header.jpg" alt="" loading="lazy" data-backup="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4714740/header.jpg"></span><div class="detailbody"><small>试玩 Demo · 2026-05-18 快照</small>
+      <h2>The Edge of Water Demo</h2>
+      <p>水域探索和叙事卖相适合慢节奏主播试玩，但公开热度仍弱，需观察 Demo 完成率和评论关键词。</p><div class="reason"><b>暂不计分</b>
+      <p>缺少可归属的公开指标，暂不计分</p>
+      </div>
+      <dl><div><dt>在线快照</dt><dd>0</dd></div><div><dt>发售日期</dt><dd>2026-05-18</dd></div><div><dt>开发商</dt><dd>Waves and Bears</dd></div><div><dt>发行商</dt><dd>Waves and Bears</dd></div><div><dt>首次收录</dt><dd>2026-05-18</dd></div></dl>
+      
+      <div class="actions"><a target="_blank" rel="noopener noreferrer" href="https://store.steampowered.com/app/4714740/">Steam 商店<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://steamcommunity.com/app/4714740">社区 / 联系<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button class="save round" data-save="4714740" aria-label="收藏 The Edge of Water Demo" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></button></div></div></div></template>
+  
+  <footer>SteamScope · 非 Steam 官方站点 <span>数据截至 2026-05-18 · 上海时间</span></footer></main>
+  <dialog><button id="close" class="round" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div id="body"></div></dialog>
+  <template id="explain"><div class="detailbody"><h2>潜力分怎么算？</h2><p>潜力分用来比较公开热度，不代表销量或好评率。每个游戏每天只计一次，点开卡片可查看各项得分。</p>
+  <p>关注增长占 50 分，其中 7 日新增最多 30 分，新增占当前关注的比例最多 20 分。新增不足 500 时按比例降低占比得分。关注总量最多 15 分。</p>
+  <p>在线人数与愿望单、活跃榜、热销榜取最强一项，最多 20 分。尚未发售且没有在线人数时，将其余 80 分折算为百分制，与榜单计分结果取较高值。人数按对数计分，降低大体量游戏的优势。首次收录、阶段变化及临近发售合计最多 15 分。</p>
+  <p>重复且未复核的快照扣 12 分。没有有效 AppID 或可归属指标的游戏只展示，不排名。独立榜优先独立标签、日报提名和自发行作品，自发行加 4 分，上限 100。</p><p>首次收录指本站首次记录。商店页日期为计划发售日。绿色上升箭头表示 7 日新增关注。收藏仅保存在当前浏览器。</p></div></template>
+  </body></html>
